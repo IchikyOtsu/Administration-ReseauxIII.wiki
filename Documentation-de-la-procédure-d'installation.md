@@ -104,7 +104,7 @@ Vous pouvez apercevoir une fenêtre qui nous demande un login et un mot de passe
 
 _Figure 7: Page de connexion au jump_
 
-Une fois connecté, nous ouvrons un navigateur sur le Jump et nous saisissons l'IP qui à été donné à la fin de l'installation de ProxMox sur l'hyp-stu-11 dans ce dernier afin d’accéder à l’authentification. 
+Une fois connecté, nous ouvrons un navigateur sur le Jump et nous saisissons l'IP qui à été donné à la fin de l'installation de ProxMox sur l'hyp-stu-111 dans ce dernier afin d’accéder à l’authentification. 
 
 ![Capture d'écran 2024-10-18 080217](https://github.com/user-attachments/assets/bae67f37-7d68-4623-9aaf-53b80d139ab9)
 
@@ -114,11 +114,11 @@ Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l�
 
 ![image](https://github.com/user-attachments/assets/654f0931-2dc0-479c-af6f-99765e1cf431)
 
-_Figure 9: Page de configuration Proxmox hyp-stu-11_
+_Figure 9: Page de configuration Proxmox hyp-stu-111_
 
 ### Configuration de hyp-stu-111
 
-Dans l’interface Proxmox, nous devons commencer par :
+Dans l’interface Proxmox, on sélectionne le *node* hyp-stu-111 et on va dans l'onglet **System>Network**. La on crée deux Linux Bridges en 
 
 1. **Création de deux Linux Bridges** dans l’onglet Network, en laissant les paramètres par défaut.
 2. **Création d’un volume ZFS** en miroir (RAID 1) pour les VMs, nommé **VMs**.
