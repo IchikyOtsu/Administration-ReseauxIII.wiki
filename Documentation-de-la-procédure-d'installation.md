@@ -174,40 +174,86 @@ Voici la procédure reformulée pour un wiki GitHub, avec une meilleure structur
 1. **Démarrer la machine virtuelle**
    - Sélectionnez l'option `Installation graphique`.
 
+![image](https://github.com/user-attachments/assets/094c9b11-2a8e-4d37-af66-a0689dce2f6d)
+
+
 2. **Choisir les paramètres régionaux**
    - Sélectionnez la langue et le pays appropriés pour votre installation.
+
+![image](https://github.com/user-attachments/assets/c84093fa-3cb6-4d58-8b1c-26a1f841f878)
+![image](https://github.com/user-attachments/assets/d7b25c8e-821a-4fa0-96fe-ca15848d5cf7)
+
 
 3. **Configurer le clavier**
    - Choisissez la configuration de clavier souhaitée.
 
+![image](https://github.com/user-attachments/assets/071a859b-7657-4b45-a6b9-6762211a19be)
+
+
 4. **Tentative de configuration DHCP**
    - La tentative de configuration DHCP échoue (car aucun serveur DHCP n'est disponible).
+
+![image](https://github.com/user-attachments/assets/dd1f64ba-bc11-41e5-90af-6857963f02c9)
+
 
 5. **Configurer le réseau manuellement**
    - Sélectionnez l'option pour configurer le réseau manuellement.
 
+![image](https://github.com/user-attachments/assets/231345f3-7518-4994-8f36-fe0c44039b16)
+
+
 6. **Configurer l'adresse IP et le masque de sous-réseau**
    - Entrez l'adresse IP de la machine ainsi que son masque de sous-réseau.
+
+![image](https://github.com/user-attachments/assets/48387baf-ca50-4e0f-8bff-24ed8f507e17)
+![image](https://github.com/user-attachments/assets/6c54a197-baad-4327-b5cd-ff969a614715)
+
 
 7. **Définir la passerelle par défaut**
    - Indiquez la passerelle par défaut pour la machine.
 
+![image](https://github.com/user-attachments/assets/52fdc99b-8033-495c-b059-824d235494d9)
+
+
 8. **Configurer le serveur DNS**
    - Utilisez le serveur DNS de Google : `8.8.8.8`, si aucun autre serveur n'est disponible.
 
-9. **Définir le nom de la machine, le domaine et le mot de passe système**
+![image](https://github.com/user-attachments/assets/140f06e9-bdd9-4285-a76c-610902aac780)
+
+
+9. **Définir le nom de la machine, le domaine (formation.lab) et le mot de passe système**
    - Saisissez le nom de la machine, le domaine et un mot de passe pour le système.
+
+![image](https://github.com/user-attachments/assets/21c4281a-06b4-47d9-8141-34c3dbf0e06b)
+![image](https://github.com/user-attachments/assets/c76cdc03-eb18-47c2-857e-b237a07fe1c2)
+
+
 
 10. **Créer un utilisateur**
     - Indiquez un nom d'utilisateur et définissez son mot de passe.
+
+![image](https://github.com/user-attachments/assets/83cb7e57-7e97-4e73-99e3-210c148fe7ff)
+![image](https://github.com/user-attachments/assets/cced95fb-6a3b-461b-a59f-5aafe58eabb0)
+
+
 
 11. **Partitionner le disque**
     - Choisissez d'utiliser l'intégralité du disque.
     - Sélectionnez l'option `Tout dans une seule partition`.
 
+![image](https://github.com/user-attachments/assets/21c66124-802b-4619-8a13-6a2e7659d9ab)
+![image](https://github.com/user-attachments/assets/e47ff2bc-e2f6-4a1f-bb4f-4278182ac2fa)
+
+
+
+
 12. **Finaliser l'installation**
     - Cliquez sur `Terminer`.
     - Validez en cliquant sur `Oui` pour confirmer la configuration du disque.
+
+![image](https://github.com/user-attachments/assets/dd58747f-5ba5-4349-845e-deb41a4713a4)
+![image](https://github.com/user-attachments/assets/68997b2b-2c3b-4388-98e5-deacb5f677e2)
+
 
 # Problèmes rencontrés
 
