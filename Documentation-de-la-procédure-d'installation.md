@@ -255,6 +255,41 @@ Voici la procédure reformulée pour un wiki GitHub, avec une meilleure structur
 ![image](https://github.com/user-attachments/assets/68997b2b-2c3b-4388-98e5-deacb5f677e2)
 
 
+13. **Configurer l'outils de gestion des paquets**
+    - Sélectionnez `non` afin de pouvoir continuer, nous n'avons pas d'autres support d'installation.
+    - Configurez le miroir de l'archive Debian et sélectionner celui le plus proche de vous.
+    - Nous n'avons pas de mandataire HTTP à ce stade, nous allons en avoir besoin plus tard.
+
+![image](https://github.com/user-attachments/assets/f6880416-6f63-4075-9e42-157046685750)
+![image](https://github.com/user-attachments/assets/37ec5695-7a34-47de-816a-2d4a1e5f35ef)
+![image](https://github.com/user-attachments/assets/431159b7-3b58-43b8-8c52-8e1dc3471c78)
+![image](https://github.com/user-attachments/assets/a80cc065-5bf8-429c-ac08-a42a2f87c82b)
+
+
+14. **Popularity-contest**
+    - Cette étape est facultative, cela concerne la collecte de données afin de nous les monitorer.
+    - Modifiable à tout moment
+
+![image](https://github.com/user-attachments/assets/e7e2b243-ddaa-45d4-9464-040d84bc9383)
+
+
+14. **Sélection des logiciels**
+    - Il faut désormais installer les ensembles logiciel nécessaires à nos besoins.
+    - Vous pouvez installer plus de dépendances que celles qui sont proposer par défaut.
+
+![image](https://github.com/user-attachments/assets/03c7396a-021b-4664-a0d0-835d66c763fd)
+
+
+15. **Programme de démarrage GRUB**
+    - GRUB permet de booter l'OS, il est indispensable à l'installation.
+
+![image](https://github.com/user-attachments/assets/7d433126-95bd-4810-8442-d3652fcc1de9)
+![image](https://github.com/user-attachments/assets/53694b84-9720-4d40-a701-019ffe3a9221)
+![image](https://github.com/user-attachments/assets/6c9a250f-c650-4649-a059-8cce74349d65)
+
+
+
+
 # Problèmes rencontrés
 
 1. **Problème de connexion RDP** : À un moment, la connexion RDP n’était pas fonctionnelle en raison d’un problème général avec le **jump**, qui a rapidement été résolu par les administrateurs réseau.
