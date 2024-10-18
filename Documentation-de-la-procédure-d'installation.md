@@ -36,6 +36,7 @@ _Figure 2: Interface de connexion à l’hyperviseur Proxmox._
 Lors de la connexion, il est crucial de sélectionner le **Proxmox VE Authentication Server** et non **Linux PAM standard authentication**, car nous utilisons l'authentification interne de Proxmox. 
 
 ![Capture d'écran 2024-10-18 004305](https://github.com/user-attachments/assets/f51d8731-ccf2-4f77-91a1-1071e1b9db50)
+
 _Figure 3: Sélection du type d’authentification._
 
 Il s'agit de la méthode d'authentification, en résumé **Proxmox VE Authentication Server** est un système d'authentification interne à Proxmox. Les utilisateurs sont directement gérés et stockés dans la base de données de Proxmox VE. 
@@ -45,6 +46,7 @@ Tandis que, **Linux PAM Standard Authentication** (*Pluggable Authentication Mod
 Une fois connecté, nous devons immédiatement changer le mot de passe pour garantir la sécurité de l'hyperviseur. Cela se fait en cliquant sur l'icône utilisateur en haut à droite, puis en choisissant "Password".
 
 ![Capture d'écran 2024-10-18 005047](https://github.com/user-attachments/assets/e0bfc796-66c5-4e85-ab98-98d3dab70dbb)
+
 _Figure 4: Changement du mot de passe initial pour améliorer la sécurité._
 
 ### Installation de Proxmox sur hyp-stu-111
@@ -87,21 +89,25 @@ Par la suite nous allons devoir définir un VPN privé pour accéder à notre r�
 Sur Windows, cela se fait via le **Remote Desktop Protocol (RDP)**, un protocole permettant de se connecter à un serveur ou un bureau à distance.
 
 ![Capture d'écran 2024-10-18 011158](https://github.com/user-attachments/assets/6bfb0211-c167-4522-a556-fd620de35d51)
+
 _Figure 5: RDP sur window._
 
 L’adresse IP du jump pour l'hyperviseur 1 est la suivante : **193.190.65.82:33891**. 
 
 ![Capture d'écran 2024-10-18 011225](https://github.com/user-attachments/assets/f8747bf6-bd90-4270-8327-c79e53d14b58)
+
 _Figure 6: Connection au jump via RDP_
 
 Vous pouvez apercevoir une fenêtre qui nous demande un login et un mot de passe qui est normalement stuGID et le mot de passe modifié au tout début du laboratoire. **Si jamais cela ne fonctionne pas, essayez le mot de passe par défaut Test1234.** 
 
 ![Capture d'écran 2024-10-17 160834](https://github.com/user-attachments/assets/7ea34e9f-f964-45f8-ad12-48e4e073117c)
+
 _Figure 7: Page de connexion au jump_
 
 Une fois connecté, nous ouvrons un navigateur sur le jump et nous saisissons l'IP du serveur Proxmox pour finaliser la configuration. Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l’hyperviseur, car il s’agit d’une authentification liée à l’installation du système Debian.
 
 ![Capture d'écran 2024-10-17 163801](https://github.com/user-attachments/assets/7868bdac-9e98-4687-a2d3-a218d594d4f3)
+
 _Figure 8: Page de configuration Proxmox hyp-stu-11_
 
 ### Configuration de hyp-stu-111
@@ -124,7 +130,8 @@ L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM
 1. **Problème de connexion RDP** : À un moment, la connexion RDP n’était pas fonctionnelle en raison d’un problème général avec le **jump**, qui a rapidement été résolu par les administrateurs réseau.
 
 ![image](https://github.com/user-attachments/assets/285d3145-bd87-49f0-937a-0feca01535ea)
-_Figure 6: Erreur de connexion RDP._
+
+_Erreur de connexion RDP._
 
 2. **Visibilité des VMs sur hyp-1** : Nous avons également rencontré un problème où nos hyperviseurs étudiants n’étaient plus visibles sur **hyp-1**, bien qu’ils soient toujours fonctionnels. Cela n'a pas affecté la progression du laboratoire car la configuration avait déjà été effectuée.
 
