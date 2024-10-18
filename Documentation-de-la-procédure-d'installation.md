@@ -60,7 +60,7 @@ Après avoir modifié le mot de passe, nous procédons à l'installation de Prox
 
 3. **Sélection du disque de **8 Go** pour l’installation**.
 
-<img width="400" alt="select-hard-disk" src="https://github.com/user-attachments/assets/39a942dd-83b0-4639-a4a5-509831e6dd8c">
+   <img width="400" alt="select-hard-disk" src="https://github.com/user-attachments/assets/39a942dd-83b0-4639-a4a5-509831e6dd8c">
 
 
 4. **Configuration de la localisation et du fuseau horaire** pour assurer la cohérence des logs et des tâches planifiées.
@@ -73,7 +73,7 @@ Après avoir modifié le mot de passe, nous procédons à l'installation de Prox
 
 6. **Configuration réseau** : L’adresse IP utilisée pour notre hyperviseur est **172.16.0.11/24**, avec **172.16.0.1** comme passerelle et **1.1.1.1** comme DNS. Le nom de domaine complet (FQDN) est défini comme **hyp-stu-111.ephec.lab**.
 
-<img width="400" alt="proxmox-network-configuration" src="https://github.com/user-attachments/assets/43c3104a-292d-4111-a441-13b91ca5ea53">
+   <img width="400" alt="proxmox-network-configuration" src="https://github.com/user-attachments/assets/43c3104a-292d-4111-a441-13b91ca5ea53">
 
 Après un récapitulatif des paramètres, l'installation est lancée. Un redémarrage de la machine est ensuite nécessaire pour finaliser l'installation.
 
