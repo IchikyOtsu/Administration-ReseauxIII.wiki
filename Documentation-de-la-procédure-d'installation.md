@@ -131,6 +131,29 @@ Nous créons ensuite trois machines virtuelles :
 
 L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM3, et éventuellement d’assurer une connexion à Internet via **vmbr0**.
 
+Voici comment vous pourriez structurer cette procédure dans un wiki GitHub pour une meilleure lisibilité :
+
+---
+
+## Création de la VM0
+
+### Étapes pour créer la VM0 sous Debian :
+
+1. **Créer une nouvelle VM**
+   - Dans l'interface de gestion, cliquez sur l'option `Créer une VM`.
+
+2. **Définir le nom de la VM**
+   - Renseignez le nom de la VM : `VM0`.
+
+3. **Choisir l'ISO**
+   - Sélectionnez l'ISO à utiliser, ici : `Debian`.
+
+4. **Configurer la taille du disque**
+   - Ajustez la taille du disque à `4 Go`.
+
+5. **Assigner le(s) bridge(s) réseau**
+   - Associez les bridge(s) réseau nécessaire(s) à la VM.
+
 # Problèmes rencontrés
 
 1. **Problème de connexion RDP** : À un moment, la connexion RDP n’était pas fonctionnelle en raison d’un problème général avec le **jump**, qui a rapidement été résolu par les administrateurs réseau.
