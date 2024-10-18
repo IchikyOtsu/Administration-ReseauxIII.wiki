@@ -1,1 +1,144 @@
-Welcome to the Administration-ReseauxIII wiki!
+# Introduction
+
+*Proxmox Virtual Environment (VE)* est un hyperviseur de type "bare metal", reposant sur la technologie KVM, avec une interface graphique basée sur Debian. Cela signifie que les logiques réseau utilisées dans Proxmox sont très proches de celles de Debian. 
+
+L'objectif de ce laboratoire est de construire une infrastructure virtuelle complète sur une série d'hyperviseurs partagés entre plusieurs groupes dans le cadre des cours d'administration des réseaux et de sécurité des réseaux pratiques.
+
+Les serveurs sont mis à disposition en mode **best effort**, ce qui signifie que le service est fourni sans aucune garantie formelle de disponibilité ou de performance. Contrairement à un **Service Level Agreement (SLA)** qui imposerait des exigences contractuelles, cette infrastructure peut subir des interruptions ou des variations de performances sans répercussions directes pour l'institution.
+
+# Procédure de configuration
+
+### Compréhension de l'infrastructure
+
+L'EPHEC met à disposition un ensemble de quatre hyperviseurs physiques : **hyp-1**, **hyp-2**, **hyp-3**, et **hyp-4**. Chaque groupe travaille sur un hyperviseur spécifique, notre groupe ayant accès à une VM dans le nœud **hyp-1**. 
+
+Notre tâche consiste à configurer une machine virtuelle dédiée appelée **hyp-stu-111**, qui sert d’hyperviseur étudiant. Cela nous permet de déployer et de gérer nos propres machines virtuelles à l’intérieur de cet hyperviseur étudiant.
+
+![Screen1](https://github.com/user-attachments/assets/949471df-f465-42dc-84d2-db2ee7d26685)
+_Figure 1: Architecture des hyperviseurs utilisés dans ce laboratoire._
+
+### Connexion à notre machine virtuelle
+
+Pour accéder à l'hyperviseur principal, nous devons nous connecter via l'une des URL suivantes, correspondant à l’hyperviseur utilisé par notre groupe :
+- https://hyp-01.lssystem.be
+- https://hyp-02.lssystem.be
+- https://hyp-03.lssystem.be
+- https://hyp-04.lssystem.be
+
+En utilisant les identifiants fournis (**stuGID**, par exemple **stu11**) et le mot de passe initial (**Test1234**), nous pouvons accéder à notre machine virtuelle **hyp-stu-111**.
+
+![screen2](https://github.com/user-attachments/assets/5710fc73-6513-45bb-b8a0-786c605f0ed1)
+_Figure 2: Interface de connexion à l’hyperviseur Proxmox._
+
+#### Authentification
+
+Lors de la connexion, il est crucial de sélectionner le **Proxmox VE Authentication Server** et non **Linux PAM standard authentication**, car nous utilisons l'authentification interne de Proxmox. 
+
+![Capture d'écran 2024-10-18 004305](https://github.com/user-attachments/assets/f51d8731-ccf2-4f77-91a1-1071e1b9db50)
+_Figure 3: Sélection du type d’authentification._
+
+Il s'agit de la méthode d'authentification, en résumé **Proxmox VE Authentication Server** est un système d'authentification interne à Proxmox. Les utilisateurs sont directement gérés et stockés dans la base de données de Proxmox VE. 
+
+Tandis que, **Linux PAM Standard Authentication** (*Pluggable Authentication Modules*) est un mécanisme d'authentification standard utilisé dans la plupart des distributions Linux. Il permet à Proxmox d'utiliser le système d'authentification des comptes Linux sous-jacents pour l'authentification.
+
+Une fois connecté, nous devons immédiatement changer le mot de passe pour garantir la sécurité de l'hyperviseur. Cela se fait en cliquant sur l'icône utilisateur en haut à droite, puis en choisissant "Password".
+
+![Capture d'écran 2024-10-18 005047](https://github.com/user-attachments/assets/e0bfc796-66c5-4e85-ab98-98d3dab70dbb)
+_Figure 4: Changement du mot de passe initial pour améliorer la sécurité._
+
+### Installation de Proxmox sur hyp-stu-111
+
+Après avoir modifié le mot de passe, nous procédons à l'installation de Proxmox sur notre machine virtuelle.
+
+1. **Lancement de l'installation via l'onglet Console** : L’installation graphique (GUI) est choisie pour simplifier la configuration des interfaces réseau par la suite.
+
+   <img width="400" alt="install-proxmox-start-screen" src="https://github.com/user-attachments/assets/12d6a90d-1531-4618-b3e8-07b945e48b40">
+
+2. **Acceptation de la licence (EULA)**.
+
+   <img width="400" alt="agree-to-the-eula" src="https://github.com/user-attachments/assets/ce28eac7-6bf3-466e-8437-50468676c55d">
+
+3. **Sélection du disque de **8 Go** pour l’installation**.
+
+<img width="400" alt="select-hard-disk" src="https://github.com/user-attachments/assets/39a942dd-83b0-4639-a4a5-509831e6dd8c">
+
+
+4. **Configuration de la localisation et du fuseau horaire** pour assurer la cohérence des logs et des tâches planifiées.
+
+   <img width="400" alt="select-location-and-time-zone" src="https://github.com/user-attachments/assets/4cb23a46-dcef-4391-b8cb-7a0dc08f656c">
+
+5. **Définition d’un mot de passe root sécurisé** pour renforcer la sécurité.
+
+   <img width="400" alt="choose-root-password" src="https://github.com/user-attachments/assets/06897bd3-8182-420e-9feb-98e5a9466a2b">
+
+6. **Configuration réseau** : L’adresse IP utilisée pour notre hyperviseur est **172.16.0.11/24**, avec **172.16.0.1** comme passerelle et **1.1.1.1** comme DNS. Le nom de domaine complet (FQDN) est défini comme **hyp-stu-111.ephec.lab**.
+
+<img width="400" alt="proxmox-network-configuration" src="https://github.com/user-attachments/assets/43c3104a-292d-4111-a441-13b91ca5ea53">
+
+Après un récapitulatif des paramètres, l'installation est lancée. Un redémarrage de la machine est ensuite nécessaire pour finaliser l'installation.
+
+### Connexion au jump
+
+Une fois l’installation terminée, Proxmox fournit une adresse IP pour accéder à la configuration via un navigateur. Toutefois, l'accès direct à ce réseau depuis l'extérieur n'est pas possible dans notre contexte. Nous devons donc utiliser un **jump** dans le réseau EPHEC pour nous connecter.
+
+Par la suite nous allons devoir définir un VPN privé pour accéder à notre réseau via l'extérieur.
+
+Sur Windows, cela se fait via le **Remote Desktop Protocol (RDP)**, un protocole permettant de se connecter à un serveur ou un bureau à distance.
+
+![Capture d'écran 2024-10-18 011158](https://github.com/user-attachments/assets/6bfb0211-c167-4522-a556-fd620de35d51)
+_Figure 5: RDP sur window._
+
+L’adresse IP du jump pour l'hyperviseur 1 est la suivante : **193.190.65.82:33891**. 
+
+![Capture d'écran 2024-10-18 011225](https://github.com/user-attachments/assets/f8747bf6-bd90-4270-8327-c79e53d14b58)
+_Figure 6: Connection au jump via RDP_
+
+Vous pouvez apercevoir une fenêtre qui nous demande un login et un mot de passe qui est normalement stuGID et le mot de passe modifié au tout début du laboratoire. **Si jamais cela ne fonctionne pas, essayez le mot de passe par défaut Test1234.** 
+
+![Capture d'écran 2024-10-17 160834](https://github.com/user-attachments/assets/7ea34e9f-f964-45f8-ad12-48e4e073117c)
+_Figure 7: Page de connexion au jump_
+
+Une fois connecté, nous ouvrons un navigateur sur le jump et nous saisissons l'IP du serveur Proxmox pour finaliser la configuration. Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l’hyperviseur, car il s’agit d’une authentification liée à l’installation du système Debian.
+
+![Capture d'écran 2024-10-17 163801](https://github.com/user-attachments/assets/7868bdac-9e98-4687-a2d3-a218d594d4f3)
+_Figure 8: Page de configuration Proxmox hyp-stu-11_
+
+### Configuration de hyp-stu-111
+
+Dans l’interface Proxmox, nous devons commencer par :
+
+1. **Création de deux Linux Bridges** dans l’onglet Network, en laissant les paramètres par défaut.
+2. **Création d’un volume ZFS** en miroir (RAID 1) pour les VMs, nommé **VMs**.
+3. **Téléchargement de l’image Debian net install** pour installer sur nos VMs, cette version légère étant adaptée au stockage limité disponible.
+
+Nous créons ensuite trois machines virtuelles :
+- La première connectée à **vmbr1**.
+- La deuxième connectée à **vmbr2**.
+- La troisième connectée à **vmbr1** et **vmbr2** pour servir de routeur.
+
+L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM3, et éventuellement d’assurer une connexion à Internet via **vmbr0**.
+
+# Problèmes rencontrés
+
+1. **Problème de connexion RDP** : À un moment, la connexion RDP n’était pas fonctionnelle en raison d’un problème général avec le **jump**, qui a rapidement été résolu par les administrateurs réseau.
+
+![image](https://github.com/user-attachments/assets/285d3145-bd87-49f0-937a-0feca01535ea)
+_Figure 6: Erreur de connexion RDP._
+
+2. **Visibilité des VMs sur hyp-1** : Nous avons également rencontré un problème où nos hyperviseurs étudiants n’étaient plus visibles sur **hyp-1**, bien qu’ils soient toujours fonctionnels. Cela n'a pas affecté la progression du laboratoire car la configuration avait déjà été effectuée.
+
+# Tests de communication
+
+(Titres pour les étapes suivantes)
+
+# Conclusion
+
+# Références
+
+- [Documentation officielle Proxmox](https://www.proxmox.com/en/proxmox-ve)
+- [Guide d'administration réseau Debian](https://wiki.debian.org/NetworkConfiguration)
+- [Tutoriel sur ZFS](https://openzfs.org/wiki/Main_Page)
+- [Qu'est ce qu'un hyperviseur et les types d'hyperviseurs](https://www.purestorage.com/fr/knowledge/what-is-a-bare-metal-hypervisor.html)
+- [SLA](https://wiki.debian.org/NetworkConfiguration)
+- [PAM vs PVE](https://www.reddit.com/r/Proxmox/comments/kw1nef/eli5_pam_vs_pve_authentication_server/)
+- [ProxMox installation step by step](https://phoenixnap.com/kb/install-proxmox)
