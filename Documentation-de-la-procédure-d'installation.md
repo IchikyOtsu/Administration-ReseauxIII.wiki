@@ -164,6 +164,51 @@ L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM
 
 Créons VM1 et VM2 de la même manière, en veillant à bien assigner les bridges réseau qui leur sont associés.
 
+Voici la procédure reformulée pour un wiki GitHub, avec une meilleure structure et clarté :
+
+
+### Démarrer et configurer la machine virtuelle
+
+#### Étapes d'installation de Debian via l'interface graphique :
+
+1. **Démarrer la machine virtuelle**
+   - Sélectionnez l'option `Installation graphique`.
+
+2. **Choisir les paramètres régionaux**
+   - Sélectionnez la langue et le pays appropriés pour votre installation.
+
+3. **Configurer le clavier**
+   - Choisissez la configuration de clavier souhaitée.
+
+4. **Tentative de configuration DHCP**
+   - La tentative de configuration DHCP échoue (car aucun serveur DHCP n'est disponible).
+
+5. **Configurer le réseau manuellement**
+   - Sélectionnez l'option pour configurer le réseau manuellement.
+
+6. **Configurer l'adresse IP et le masque de sous-réseau**
+   - Entrez l'adresse IP de la machine ainsi que son masque de sous-réseau.
+
+7. **Définir la passerelle par défaut**
+   - Indiquez la passerelle par défaut pour la machine.
+
+8. **Configurer le serveur DNS**
+   - Utilisez le serveur DNS de Google : `8.8.8.8`, si aucun autre serveur n'est disponible.
+
+9. **Définir le nom de la machine, le domaine et le mot de passe système**
+   - Saisissez le nom de la machine, le domaine et un mot de passe pour le système.
+
+10. **Créer un utilisateur**
+    - Indiquez un nom d'utilisateur et définissez son mot de passe.
+
+11. **Partitionner le disque**
+    - Choisissez d'utiliser l'intégralité du disque.
+    - Sélectionnez l'option `Tout dans une seule partition`.
+
+12. **Finaliser l'installation**
+    - Cliquez sur `Terminer`.
+    - Validez en cliquant sur `Oui` pour confirmer la configuration du disque.
+
 # Problèmes rencontrés
 
 1. **Problème de connexion RDP** : À un moment, la connexion RDP n’était pas fonctionnelle en raison d’un problème général avec le **jump**, qui a rapidement été résolu par les administrateurs réseau.
