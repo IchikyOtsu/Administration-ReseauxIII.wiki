@@ -104,11 +104,17 @@ Vous pouvez apercevoir une fenêtre qui nous demande un login et un mot de passe
 
 _Figure 7: Page de connexion au jump_
 
-Une fois connecté, nous ouvrons un navigateur sur le jump et nous saisissons l'IP du serveur Proxmox pour finaliser la configuration. Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l’hyperviseur, car il s’agit d’une authentification liée à l’installation du système Debian.
+Une fois connecté, nous ouvrons un navigateur sur le Jump et nous saisissons l'IP qui à été donné à la fin de l'installation de ProxMox sur l'hyp-stu-11 dans ce dernier afin d’accéder à l’authentification. 
 
-![Capture d'écran 2024-10-17 163801](https://github.com/user-attachments/assets/7868bdac-9e98-4687-a2d3-a218d594d4f3)
+![Capture d'écran 2024-10-18 080217](https://github.com/user-attachments/assets/bae67f37-7d68-4623-9aaf-53b80d139ab9)
 
-_Figure 8: Page de configuration Proxmox hyp-stu-11_
+_Figure 8: Authentification à l'hyperviseur student_
+
+Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l’hyperviseur, car il s’agit d’une authentification liée à l’installation du système Debian. Nous utiliserons le login et le mot de passe définis lors de l'installation de ProxMox. C'est à dire root et le mot de passe définit. Une fois fait nous arrivons sur une page de configuration.
+
+![image](https://github.com/user-attachments/assets/654f0931-2dc0-479c-af6f-99765e1cf431)
+
+_Figure 9: Page de configuration Proxmox hyp-stu-11_
 
 ### Configuration de hyp-stu-111
 
