@@ -138,17 +138,30 @@ L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM
 1. **Créer une nouvelle VM**
    - Dans l'interface de gestion, cliquez sur l'option `Créer une VM`.
 
+![image](https://github.com/user-attachments/assets/38c0263d-2fb5-4f8d-9c05-d5285ad8da1c)
+
 2. **Définir le nom de la VM**
    - Renseignez le nom de la VM : `VM0`.
+
+![image](https://github.com/user-attachments/assets/1ce6c698-93ef-4890-b070-b763ae2a7c75)
 
 3. **Choisir l'ISO**
    - Sélectionnez l'ISO à utiliser, ici : `Debian`.
 
+![image](https://github.com/user-attachments/assets/1cd421a1-7ac4-4ccf-b6d8-916b5cc5c2da)
+
+
 4. **Configurer la taille du disque**
    - Ajustez la taille du disque à `4 Go`.
 
+![image](https://github.com/user-attachments/assets/4691ff2d-883f-4c14-9108-78da6d5600fc)
+
+
 5. **Assigner le(s) bridge(s) réseau**
    - Associez les bridge(s) réseau nécessaire(s) à la VM.
+
+![image](https://github.com/user-attachments/assets/5b829123-d367-464a-b0ae-e0b6bf2e9f60)
+
 
 # Problèmes rencontrés
 
