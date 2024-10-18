@@ -41,7 +41,7 @@ _Figure 3: Sélection du type d’authentification._
 
 Il s'agit de la méthode d'authentification, en résumé **Proxmox VE Authentication Server** est un système d'authentification interne à Proxmox. Les utilisateurs sont directement gérés et stockés dans la base de données de Proxmox VE. 
 
-Tandis que, **Linux PAM Standard Authentication** (*Pluggable Authentication Modules*) est un mécanisme d'authentification standard utilisé dans la plupart des distributions Linux. Il permet à Proxmox d'utiliser le système d'authentification des comptes Linux sous-jacents pour l'authentification.
+Tandis que, **Linux PAM Standard Authentication** (*Pluggable Authentication Modules*) est un mécanisme d'authentification standard utilisé dans la plupart des distributions Linux. Il permet à Proxmox d'utiliser le système d'authentification des comptes Linux sous-jacents.
 
 Une fois connecté, nous devons immédiatement changer le mot de passe pour garantir la sécurité de l'hyperviseur. Cela se fait en cliquant sur l'icône utilisateur en haut à droite, puis en choisissant "Password".
 
