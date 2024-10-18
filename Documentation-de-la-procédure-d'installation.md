@@ -131,11 +131,7 @@ Nous créons ensuite trois machines virtuelles :
 
 L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM3, et éventuellement d’assurer une connexion à Internet via **vmbr0**.
 
-Voici comment vous pourriez structurer cette procédure dans un wiki GitHub pour une meilleure lisibilité :
-
----
-
-## Création de la VM0
+# Création de la VM0
 
 ### Étapes pour créer la VM0 sous Debian :
 
