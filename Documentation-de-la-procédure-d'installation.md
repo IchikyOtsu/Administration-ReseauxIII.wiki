@@ -162,6 +162,7 @@ L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM
 
 ![image](https://github.com/user-attachments/assets/5b829123-d367-464a-b0ae-e0b6bf2e9f60)
 
+Créons VM1 et VM2 de la même manière, en veillant à bien assigner les bridges réseau qui leur sont associés.
 
 # Problèmes rencontrés
 
