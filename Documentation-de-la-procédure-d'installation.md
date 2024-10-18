@@ -15,6 +15,7 @@ L'EPHEC met à disposition un ensemble de quatre hyperviseurs physiques : **hyp-
 Notre tâche consiste à configurer une machine virtuelle dédiée appelée **hyp-stu-111**, qui sert d’hyperviseur étudiant. Cela nous permet de déployer et de gérer nos propres machines virtuelles à l’intérieur de cet hyperviseur étudiant.
 
 ![Screen1](https://github.com/user-attachments/assets/949471df-f465-42dc-84d2-db2ee7d26685)
+
 _Figure 1: Architecture des hyperviseurs utilisés dans ce laboratoire._
 
 ### Connexion à notre machine virtuelle
