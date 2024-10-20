@@ -244,7 +244,7 @@ Une fois l'installation terminée, un redémarrage est nécessaire.
 
 ---
 
-La suite des étapes est similaire pour les autres machines, à l'exception de la configuration des interfaces réseau.
+La suite des étapes est similaire pour les autres machines, à l'exception de la configuration des interfaces réseau ainsi que tout ce qui est spécifique au réseau et à la machine. Si vous avez commencer par les autres machines avant VM0 vous ne pourrez pas faire les étapes qui servirons au téléchargement des paquets en ligne. Vous devriez pouvoir passer l'erreur et le faire plus tard.
 
 ## Configuration des interfaces réseau sur VM0
 
