@@ -15,6 +15,7 @@ L'EPHEC met à disposition un ensemble de quatre hyperviseurs physiques : **hyp-
 Notre tâche consiste à configurer une machine virtuelle dédiée appelée **hyp-stu-111**, qui sert d’hyperviseur étudiant. Cela nous permet de déployer et de gérer nos propres machines virtuelles à l’intérieur de cet hyperviseur étudiant.
 
 ![Architecture des hyperviseurs](https://github.com/user-attachments/assets/949471df-f465-42dc-84d2-db2ee7d26685)
+
 _Figure 1: Architecture des hyperviseurs utilisés dans ce laboratoire._
 
 ## Connexion à notre machine virtuelle
@@ -28,6 +29,7 @@ Pour accéder à l'hyperviseur principal, nous devons nous connecter via l'une d
 En utilisant les identifiants fournis (**stuGID**, par exemple **stu11**) et le mot de passe initial (**Test1234**), nous pouvons accéder à notre machine virtuelle **hyp-stu-111**.
 
 ![Interface de connexion Proxmox](https://github.com/user-attachments/assets/5710fc73-6513-45bb-b8a0-786c605f0ed1)
+
 _Figure 2: Interface de connexion à l’hyperviseur Proxmox._
 
 ### Authentification
@@ -35,6 +37,7 @@ _Figure 2: Interface de connexion à l’hyperviseur Proxmox._
 Lors de la connexion, il est crucial de sélectionner le **Proxmox VE Authentication Server** et non **Linux PAM standard authentication**, car nous utilisons l'authentification interne de Proxmox.
 
 ![Sélection du type d’authentification](https://github.com/user-attachments/assets/f51d8731-ccf2-4f77-91a1-1071e1b9db50)
+
 _Figure 3: Sélection du type d’authentification._
 
 **Proxmox VE Authentication Server** est un système d'authentification interne à Proxmox. Les utilisateurs sont directement gérés et stockés dans la base de données de Proxmox VE. À l'inverse, **Linux PAM Standard Authentication** (*Pluggable Authentication Modules*) est un mécanisme d'authentification utilisé dans la plupart des distributions Linux, permettant à Proxmox d’utiliser le système d'authentification Linux sous-jacent.
@@ -42,6 +45,7 @@ _Figure 3: Sélection du type d’authentification._
 Une fois connecté, nous devons immédiatement changer le mot de passe pour garantir la sécurité de l'hyperviseur en cliquant sur l'icône utilisateur en haut à droite, puis en choisissant "Password".
 
 ![Changement du mot de passe](https://github.com/user-attachments/assets/e0bfc796-66c5-4e85-ab98-98d3dab70dbb)
+
 _Figure 4: Changement du mot de passe initial pour améliorer la sécurité._
 
 ## Installation de Proxmox sur hyp-stu-111
