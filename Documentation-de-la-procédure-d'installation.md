@@ -1,4 +1,4 @@
-```markdown
+
 # Introduction
 
 *Proxmox Virtual Environment (VE)* est un hyperviseur de type "bare metal", reposant sur la technologie KVM, avec une interface graphique basée sur Debian. Cela signifie que les logiques réseau utilisées dans Proxmox sont très proches de celles de Debian. 
