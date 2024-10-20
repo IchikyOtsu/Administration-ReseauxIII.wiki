@@ -118,175 +118,269 @@ _Figure 9: Page de configuration Proxmox hyp-stu-111_
 
 ### Configuration de hyp-stu-111
 
-Dans l’interface Proxmox, on sélectionne le *node* hyp-stu-111 et on va dans l'onglet **System>Network**. La on crée deux Linux Bridges en 
+Dans l’interface Proxmox, on sélectionne le *node* hyp-stu-111 et on va dans l'onglet **System>Network**. La on crée deux Linux Bridges en laissant les paramètres par défauts. 
+![image](https://github.com/user-attachments/assets/761b202a-5a1b-430b-b80c-dab607e838ab)
 
-1. **Création de deux Linux Bridges** dans l’onglet Network, en laissant les paramètres par défaut.
-2. **Création d’un volume ZFS** en miroir (RAID 1) pour les VMs, nommé **VMs**.
-3. **Téléchargement de l’image Debian net install** pour installer sur nos VMs, cette version légère étant adaptée au stockage limité disponible.
+Ensuite nous appuyons sur "appliquer la configuration" afin de rendre les nouveaux bridge actif.
 
-Nous créons ensuite trois machines virtuelles :
-- La première connectée à **vmbr1**.
-- La deuxième connectée à **vmbr2**.
-- La troisième connectée à **vmbr1** et **vmbr2** pour servir de routeur.
+Dans l'onglet **Disques>ZFS** nous créons un nouveau volume zfs avec les deux disques disponibles. Nous le nommons VMs. Ce disque sera l'espace alloué pour les différentes VMs.
+![image](https://github.com/user-attachments/assets/ce48eb13-c9de-4a04-a7d7-ba282924c3ed)
 
-L’objectif est d’assurer la communication entre VM1 et VM2 via le routeur VM3, et éventuellement d’assurer une connexion à Internet via **vmbr0**.
+On retourne ensuite dans l'onglet stockage>local>Images ISO qui nous permet via une url de télécharger l'image du système d'exploitation que nous utiliserons pour créer nos VMs. 
+![image](https://github.com/user-attachments/assets/6673c912-5302-47b2-833f-665683a2f358)
 
-### Création de la VM0
+### Machines Virtuelles
 
-#### Étapes pour créer la VM0 sous Debian :
+Nous allons ensuite créer trois machines virtuelles :
+- La première connectée à **vmbr1** que nous appellerons VM1
+- La deuxième connectée à **vmbr2** que nous appellerons VM2
+- La troisième connectée à **vmbr1** et **vmbr2** pour servir de routeur entre les deux bridges et qui sera également relié à internet via **vmbr0** que nous appellerons donc VM0.
 
-1. **Créer une nouvelle VM**
-   - Dans l'interface de gestion, cliquez sur l'option `Créer une VM`.
+Voilà le schéma que nous avons imaginé en respectant les consignes données pour notre réseau de VMs : 
+![image](https://github.com/user-attachments/assets/b945a92e-2b31-4e02-b790-ad5dc23b4a35)
 
-![image](https://github.com/user-attachments/assets/38c0263d-2fb5-4f8d-9c05-d5285ad8da1c)
 
-2. **Définir le nom de la VM**
-   - Renseignez le nom de la VM : `VM0`.
+### Création des VMs
+Voilà les étapes pour créer une VM sur Proxmox, il existe deux bouton à cet effet, soit en faisant clic droit sur le nœud ou en utilisant le bouton en haut à droite. 
+![image](https://github.com/user-attachments/assets/3aea3857-3f63-4d09-8857-4ebc5f51658b)
+
+L'interface de création apparaitra.
+
+1. **Définir le nom de la VM**
+La première page demande de renseigner le nom de la machine, nous avons décider d'utiliser VM0, VM1 et VM2 pour nos différentes machines.
 
 ![image](https://github.com/user-attachments/assets/1ce6c698-93ef-4890-b070-b763ae2a7c75)
 
-3. **Choisir l'ISO**
-   - Sélectionnez l'ISO à utiliser, ici : `Debian`.
+2. **Choisir l'ISO**
+Il nous faut ensuite choisir l'ISO à utiliser, ici : `Debian` que nous avons télécharger lors des étapes précédentes sur l'hyperviseur. 
 
 ![image](https://github.com/user-attachments/assets/1cd421a1-7ac4-4ccf-b6d8-916b5cc5c2da)
 
 
-4. **Configurer la taille du disque**
-   - Ajustez la taille du disque à `4 Go`.
+3. **Configurer la taille du disque**
+Nous utilisons ensuite 4Go de disque pour chaques machines virtuelles. 
 
 ![image](https://github.com/user-attachments/assets/4691ff2d-883f-4c14-9108-78da6d5600fc)
 
 
-5. **Assigner le(s) bridge(s) réseau**
-   - Associez les bridge(s) réseau nécessaire(s) à la VM.
+4. **Assigner le(s) bridge(s) réseau**
+Dans l'onglet réseau on attribue le bridge lié à la VM. Dans le cas de VM1 et 2 nous n'avons qu'un seul bridge à spécifier mais dans le cas de VM0 il faudra règler ça après la création car durant la création de la VM nous ne disposons que d'une seule interface. 
 
 ![image](https://github.com/user-attachments/assets/5b829123-d367-464a-b0ae-e0b6bf2e9f60)
 
-Créons VM1 et VM2 de la même manière, en veillant à bien assigner les bridges réseau qui leur sont associés.
+Toutes nos machines virtuelles sont crées de la même manière en modifiant bien les paramètres spécifique comme le nom et le bridge. Les pages que nous avons passé nous les avons laissé à leurs valeurs par défaut cependant l'onglet processeur et mémoire peuvent être modifiée selon les besoins. 
 
-Voici la procédure reformulée pour un wiki GitHub, avec une meilleure structure et clarté :
+### Ajout d'interface réseau pour VM0
+Comme dit précédemment, lors de la création de la VM0 nous ne pouvons choisir qu'un seul bridge. C'est normal car nous ne disposons que d'une seule interface réseau. Pour règler ce problème il nous faut en folder view aller dans Machine virtuelle > la VM0 > Hardware (matériel) et d'ajouter deux interface réseaux lié au bridges 1 puis 2.
+![image](https://github.com/user-attachments/assets/55bcdfc5-7486-4e88-92cd-3ad5471d2aa9)
+![image](https://github.com/user-attachments/assets/47d8160a-c8c7-4387-8284-019790330284)
+![image](https://github.com/user-attachments/assets/7ca06e4c-def7-4918-be58-aa2298f4ab39)
 
+Passons à la configuration des VMs.
 
-### Démarrer et configurer la machine virtuelle
+### Démarrer et configurer les machines virtuelles
+
+Nous allons démarrer les machines virtuelles et les configurer, nous allons commencer par VM0 qui aura une installation légèrement différente des autres, en cause ses trois interfaces réseaux. 
+L'exemple qui suit montre l'installation de la VM0.
 
 #### Étapes d'installation de Debian via l'interface graphique :
 
 1. **Démarrer la machine virtuelle**
-   - Sélectionnez l'option `Installation graphique`.
+On sélectionne l'option `Installation graphique`.
 
 ![image](https://github.com/user-attachments/assets/094c9b11-2a8e-4d37-af66-a0689dce2f6d)
 
 
 2. **Choisir les paramètres régionaux**
-   - Sélectionnez la langue et le pays appropriés pour votre installation.
+On sélectionne la langue et le pays appropriés pour notre installation, ce langage sera également celui installé par défaut sur notre système. Nous sélectionnons français. Ensuite nous pouvons choisir les paramètres régionaux afin de définir le fuseau horaire. Nous sélectionnons Belgique.
 
 ![image](https://github.com/user-attachments/assets/c84093fa-3cb6-4d58-8b1c-26a1f841f878)
-![image](https://github.com/user-attachments/assets/d7b25c8e-821a-4fa0-96fe-ca15848d5cf7)
 
 
 3. **Configurer le clavier**
-   - Choisissez la configuration de clavier souhaitée.
+Choisissez la configuration de clavier correspondant, nous travaillons sur des clavier azerty Belge. 
 
 ![image](https://github.com/user-attachments/assets/071a859b-7657-4b45-a6b9-6762211a19be)
 
+4. Étape spécifique à VM0 : **Choix de l'interface réseau.**
+Notre VM0 possède plusieurs interfaces réseau, le système nous demande donc de choisir la principale. Nous sommes dans la possibilité que d'en configurer une seule les autres devrons être configurer après l'installation. Nous choisissons ens18 qui correspond au bridge 0 relié à internet car cela nous permettra de télécharger certains paquets qui nécéssite une connexion lors de l'installation. Nous désirons mettre en place la liaison à internet en premier afin d'avoir ce choix sur toutes les autres VM. Si vous commencez par une autre interface ou VM vous aurez simplement à passer l'étape de téléchargement et la faire plus tard. 
+
+![image](https://github.com/user-attachments/assets/fa25ac6a-04c6-490e-8dd1-c8b45761e6fc)
+
 
 4. **Tentative de configuration DHCP**
-   - La tentative de configuration DHCP échoue (car aucun serveur DHCP n'est disponible).
+La tentative de configuration DHCP échoue, ce qui est normal car nous ne disposons pas d'un serveur DHCP. 
 
 ![image](https://github.com/user-attachments/assets/dd1f64ba-bc11-41e5-90af-6857963f02c9)
 
 
 5. **Configurer le réseau manuellement**
-   - Sélectionnez l'option pour configurer le réseau manuellement.
+Sélectionnez l'option pour configurer le réseau manuellement.
 
 ![image](https://github.com/user-attachments/assets/231345f3-7518-4994-8f36-fe0c44039b16)
 
 
 6. **Configurer l'adresse IP et le masque de sous-réseau**
-   - Entrez l'adresse IP de la machine ainsi que son masque de sous-réseau.
+Entrez l'adresse IP de la machine ainsi que son masque de sous-réseau : 
+ - VM0 : 172.16.0.1_GID_
+ - VM1 : 192.168.1.10
+ - VM2 : 192.168.2.10
+Conformément à ce que notre groupe à définit pour le réseau, bien entendu il s'agit d'un choix que vous devez faire tant que c'est cohérent. 
 
-![image](https://github.com/user-attachments/assets/48387baf-ca50-4e0f-8bff-24ed8f507e17)
-![image](https://github.com/user-attachments/assets/6c54a197-baad-4327-b5cd-ff969a614715)
+![image](https://github.com/user-attachments/assets/4eb9aa30-3795-4ee5-8762-3f533af7aad2)
+
+Notre masque de sous réseau sera un /24 (imposé sur le bridge 0).
+![image](https://github.com/user-attachments/assets/c030f10c-3052-4bb5-9ec4-8a3252772153)
 
 
 7. **Définir la passerelle par défaut**
-   - Indiquez la passerelle par défaut pour la machine.
+Nous donnons ensuite la passerelle par défaut, nous configurons l'interface du bridge 0 donc ça sera 172.16.0.1, pour les autres VMs ça sera l'interface qui les relies à la VM0 que nous avons définit : 192.168.1.1 et .2.1.
 
-![image](https://github.com/user-attachments/assets/52fdc99b-8033-495c-b059-824d235494d9)
+![image](https://github.com/user-attachments/assets/b0926fff-fff4-4d7e-9a29-d7698188f391)
 
 
 8. **Configurer le serveur DNS**
-   - Utilisez le serveur DNS de Google : `8.8.8.8`, si aucun autre serveur n'est disponible.
+Nous n'avons aucun serveur de nom dans notre réseau, nous utilisons le serveur DNS de Google : `8.8.8.8`.
 
 ![image](https://github.com/user-attachments/assets/140f06e9-bdd9-4285-a76c-610902aac780)
 
 
-9. **Définir le nom de la machine, le domaine (formation.lab) et le mot de passe système**
-   - Saisissez le nom de la machine, le domaine et un mot de passe pour le système.
+9. **Définir le nom de la machine, le domaine et le mot de passe système**
+Nous définnissons le nom de la machine qui sera VM0, 1 et 2, le domaine qui sera formation.lab. Et le mot de passe qui vous permettra d’accéder au root de votre VM. 
 
-![image](https://github.com/user-attachments/assets/21c4281a-06b4-47d9-8141-34c3dbf0e06b)
+![image](https://github.com/user-attachments/assets/5f4f44a1-4f03-4a8f-a544-cb979c38f38a)
+![image](https://github.com/user-attachments/assets/fdd97c7e-f373-4aeb-aae8-33fe37f10027)
 ![image](https://github.com/user-attachments/assets/c76cdc03-eb18-47c2-857e-b237a07fe1c2)
 
 
 
 10. **Créer un utilisateur**
-    - Indiquez un nom d'utilisateur et définissez son mot de passe.
+Il nous est demandé ensuite de choisir un nom pour l'utilisateur de bas niveau, effectivement à part quand vous avez besoin de permission spécifiques il est recommandé d'utiliser le moins de droit possible. 
 
-![image](https://github.com/user-attachments/assets/83cb7e57-7e97-4e73-99e3-210c148fe7ff)
+![image](https://github.com/user-attachments/assets/59564e0f-b6df-453a-a63d-004692fff4e3)
 ![image](https://github.com/user-attachments/assets/cced95fb-6a3b-461b-a59f-5aafe58eabb0)
 
 
 
 11. **Partitionner le disque**
-    - Choisissez d'utiliser l'intégralité du disque.
-    - Sélectionnez l'option `Tout dans une seule partition`.
+Pour le disque nous choisissons d'utiliser un disque entier avec une assistance du programme d'installation. On choisit ensuite le disque qui est la partie du storage VMs que nous avons attribué à la VM. et nous décidons de mettre tout dans une seule partition. 
 
 ![image](https://github.com/user-attachments/assets/21c66124-802b-4619-8a13-6a2e7659d9ab)
+![image](https://github.com/user-attachments/assets/03c55493-5abe-4076-9355-3cdf7af3db61)
 ![image](https://github.com/user-attachments/assets/e47ff2bc-e2f6-4a1f-bb4f-4278182ac2fa)
 
-
-
-
-12. **Finaliser l'installation**
-    - Cliquez sur `Terminer`.
-    - Validez en cliquant sur `Oui` pour confirmer la configuration du disque.
-
+Il s'agit de la disposition la plus simple, ensuite il ne nous reste plus qua appliquer les changements et d'accepter le formatage du disque. 
 ![image](https://github.com/user-attachments/assets/dd58747f-5ba5-4349-845e-deb41a4713a4)
 ![image](https://github.com/user-attachments/assets/68997b2b-2c3b-4388-98e5-deacb5f677e2)
 
 
 13. **Configurer l'outils de gestion des paquets**
-    - Sélectionnez `non` afin de pouvoir continuer, nous n'avons pas d'autres support d'installation.
-    - Configurez le miroir de l'archive Debian et sélectionner celui le plus proche de vous.
-    - Nous n'avons pas de mandataire HTTP à ce stade, nous allons en avoir besoin plus tard.
-
+On sélectionne `non` afin de pouvoir continuer, nous n'avons pas d'autres support d'installation. Appuyer sur oui vous renverra à cette étape indéfiniment. 
 ![image](https://github.com/user-attachments/assets/f6880416-6f63-4075-9e42-157046685750)
+
+Configurez le miroir de l'archive Debian et sélectionner celui le plus proche de vous.
 ![image](https://github.com/user-attachments/assets/37ec5695-7a34-47de-816a-2d4a1e5f35ef)
 ![image](https://github.com/user-attachments/assets/431159b7-3b58-43b8-8c52-8e1dc3471c78)
+
+Nous n'avons pas de mandataire HTTP à ce stade (proxy), pour le moment nous laissons cette étape vide.
+
 ![image](https://github.com/user-attachments/assets/a80cc065-5bf8-429c-ac08-a42a2f87c82b)
 
 
 14. **Popularity-contest**
-    - Cette étape est facultative, cela concerne la collecte de données afin de nous les monitorer.
-    - Modifiable à tout moment
+Cette étape est facultative, cela concerne la collecte de données afin de nous les monitorer. Ce choix est modifiable à tout moment, notre réponse n'impactera pas la suite. 
 
 ![image](https://github.com/user-attachments/assets/e7e2b243-ddaa-45d4-9464-040d84bc9383)
 
 
-14. **Sélection des logiciels**
-    - Il faut désormais installer les ensembles logiciel nécessaires à nos besoins.
-    - Vous pouvez installer plus de dépendances que celles qui sont proposer par défaut.
+15. **Sélection des logiciels**
+Il faut désormais installer les ensembles logiciel nécessaires à nos besoins. Cette étape n'est possible que si vous avez configurer la liaison à internet. Ou que vous configurer VM0 avec la bonne ip et le bon serveur dns. 
 
 ![image](https://github.com/user-attachments/assets/03c7396a-021b-4664-a0d0-835d66c763fd)
 
+Nous prenons uniquement les dépendances par défaut car nous ne disposons pas d'énormément de place, mais libre à vous de choisir ce qui vous plait. Toute installation peux se faire après la configuration pour ceux qui n'aurais pas commencé par la liaison internet.
 
-15. **Programme de démarrage GRUB**
-    - GRUB permet de booter l'OS, il est indispensable à l'installation.
+
+
+
+16. **Programme de démarrage GRUB**
+GRUB permet de booter l'OS, il est indispensable à l'installation.
 
 ![image](https://github.com/user-attachments/assets/7d433126-95bd-4810-8442-d3652fcc1de9)
+
+Nous choisissons ensuite ou le logiciel sera stocké : 
 ![image](https://github.com/user-attachments/assets/53694b84-9720-4d40-a701-019ffe3a9221)
+
+Une fois l'installation terminée un redémarrage vas être proposé, évidemment il est nécéssaire pour continuer. Une fois fait la configuration de l'os est terminée. 
 ![image](https://github.com/user-attachments/assets/6c9a250f-c650-4649-a059-8cce74349d65)
 
+### Démarrage et login à la VM 
+
+Une fois l'installation terminée la machine va démarrer et un boot effectué, on nous demande un login et un mot de passe. Il y a deux choix, soit on utilise le login et mot de passe de l'user créer durant l'installation ou on utilise le login et mot de passe du root. Notons qu'il est possible de passer root en se connectant à l'utilisateur puis en exécutant la commande `su` puis en entrant le mot de passe root. 
+
+![image](https://github.com/user-attachments/assets/a0ec1c78-9f58-4ad9-8c76-3aceeaae98a6)
+
+### Suite de la configuration
+Nous pouvons soit configurer le routage sur la VM0 ou commencer par installer les autres VM, elle ne disposerons pas d'internet et n'aurons pas certains étapes de l'installation. Il est donc conseillé de commencer d'abord par la configuration de la VM0.
+
+### Configuration de VM0 routeur.
+Avant de commencer, n'oublions pas les basiques : 
+``` bash
+sudo apt update
+sudo apt upgrade
+```
+
+#### Configuration des interfaces réseau.
+
+La commande `ip a` nous montre que durant l'installation ens18 et le bridge 0 ont bien été configurés.
+
+![image](https://github.com/user-attachments/assets/31b1e5a5-da3b-47a2-b6e8-f67fbae37d8c)
+
+Si durant l'installation vous vous êtes trompé d'interface, c'est le moment de vérifier avec l’adresse physique (link/ether) quel interface est lié à quel bridge en comparant avec l'onglet hardware.
+
+![image](https://github.com/user-attachments/assets/6b753e4e-db17-4a02-89b2-ed5f31979b19)
+
+En super utilisateur modifions le fichier de configuration avec `nano /etc/network/interfaces` et ajoutons la configuration des autres interfaces. Les ip des interfaces vers le bridge 1 et 2 seront les défault gateway des VM 1 et 2. 
+
+![image](https://github.com/user-attachments/assets/c54de00b-f134-4da8-8ab2-ec964455cd39)
+
+Nous utilisons la commande `systemctl restart networking` pour activer la configuration. 
+
+![image](https://github.com/user-attachments/assets/69e4a937-0bb2-4600-8fe3-19aa3f6207b4)
+
+Pour permettre à la VM routeur de transférer les paquets entre les réseaux internes **192.168.1.0/24** et **192.168.2.0/24** et vers Internet, tu dois activer le routage IP.
+
+#### Activer le routage IP sur la VM routeur
+a. Activer le routage temporairement :
+```bash
+sysctl -w net.ipv4.ip_forward=1
+```
+
+b. Activer le routage de manière permanente :
+On modifie le fichier de configuration avec **`nano /etc/sysctl.conf`** puis en ajoutant la commande suivante :
+```bash
+net.ipv4.ip_forward = 1
+```
+
+Après on applique les changements :
+```bash
+sysctl -p
+```
+
+Si sysctl n'est pas reconnue il nous ajouter cette commande puis réessayer : `export PATH=$PATH:/sbin:/usr/sbin`.
+
+#### Configurer la NAT sur la VM routeur pour l'accès Internet
+Nous allons avoir besoin d'installer une dépendance, effectuons la commande et plusieurs choix apparaitrons. Il faut choisir oui jusqu'a la fin de l'installation.
+```bash
+apt install iptables-persistent
+```
+Les commandes suivantes ont chacun un role précis, on commence par définir la règle de la nat, puis on sauvegarde dans le fichier de configuration et ensuite après un redémarrage on vérifie que la règle à bien été définie. 
+
+```bash
+iptables -t nat -A POSTROUTING -o ens18 -j MASQUERADE
+iptables-save > /etc/iptables/rules.v4
+iptables -L
+```
 
 
 
