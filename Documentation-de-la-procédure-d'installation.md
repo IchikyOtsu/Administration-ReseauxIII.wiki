@@ -8,7 +8,7 @@ Les serveurs sont mis à disposition en mode **best effort**, ce qui signifie qu
 
 # Procédure de configuration
 
-### Compréhension de l'infrastructure
+## Compréhension de l'infrastructure
 
 L'EPHEC met à disposition un ensemble de quatre hyperviseurs physiques : **hyp-1**, **hyp-2**, **hyp-3**, et **hyp-4**. Chaque groupe travaille sur un hyperviseur spécifique, notre groupe ayant accès à une VM dans le nœud **hyp-1**. 
 
@@ -18,7 +18,7 @@ Notre tâche consiste à configurer une machine virtuelle dédiée appelée **hy
 
 _Figure 1: Architecture des hyperviseurs utilisés dans ce laboratoire._
 
-### Connexion à notre machine virtuelle
+## Connexion à notre machine virtuelle
 
 Pour accéder à l'hyperviseur principal, nous devons nous connecter via l'une des URL suivantes, correspondant à l’hyperviseur utilisé par notre groupe :
 - https://hyp-01.lssystem.be
@@ -31,7 +31,7 @@ En utilisant les identifiants fournis (**stuGID**, par exemple **stu11**) et le 
 ![screen2](https://github.com/user-attachments/assets/5710fc73-6513-45bb-b8a0-786c605f0ed1)
 _Figure 2: Interface de connexion à l’hyperviseur Proxmox._
 
-#### Authentification
+### Authentification
 
 Lors de la connexion, il est crucial de sélectionner le **Proxmox VE Authentication Server** et non **Linux PAM standard authentication**, car nous utilisons l'authentification interne de Proxmox. 
 
@@ -49,7 +49,7 @@ Une fois connecté, nous devons immédiatement changer le mot de passe pour gara
 
 _Figure 4: Changement du mot de passe initial pour améliorer la sécurité._
 
-### Installation de Proxmox sur hyp-stu-111
+## Installation de Proxmox sur hyp-stu-111
 
 Après avoir modifié le mot de passe, nous procédons à l'installation de Proxmox sur notre machine virtuelle.
 
@@ -80,7 +80,7 @@ Après avoir modifié le mot de passe, nous procédons à l'installation de Prox
 
 Après un récapitulatif des paramètres, l'installation est lancée. Un redémarrage de la machine est ensuite nécessaire pour finaliser l'installation.
 
-### Connexion au jump
+## Connexion au jump
 
 Une fois l’installation terminée, Proxmox fournit une adresse IP pour accéder à la configuration via un navigateur. Toutefois, l'accès direct à ce réseau depuis l'extérieur n'est pas possible dans notre contexte. Nous devons donc utiliser un **jump** dans le réseau EPHEC pour nous connecter.
 
@@ -116,7 +116,7 @@ Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l�
 
 _Figure 9: Page de configuration Proxmox hyp-stu-111_
 
-### Configuration de hyp-stu-111
+## Configuration de hyp-stu-111
 
 Dans l’interface Proxmox, on sélectionne le *node* hyp-stu-111 et on va dans l'onglet **System>Network**. La on crée deux Linux Bridges en laissant les paramètres par défauts. 
 ![image](https://github.com/user-attachments/assets/761b202a-5a1b-430b-b80c-dab607e838ab)
@@ -129,7 +129,7 @@ Dans l'onglet **Disques>ZFS** nous créons un nouveau volume zfs avec les deux d
 On retourne ensuite dans l'onglet stockage>local>Images ISO qui nous permet via une url de télécharger l'image du système d'exploitation que nous utiliserons pour créer nos VMs. 
 ![image](https://github.com/user-attachments/assets/6673c912-5302-47b2-833f-665683a2f358)
 
-### Machines Virtuelles
+## Machines Virtuelles
 
 Nous allons ensuite créer trois machines virtuelles :
 - La première connectée à **vmbr1** que nous appellerons VM1
@@ -140,7 +140,7 @@ Voilà le schéma que nous avons imaginé en respectant les consignes données p
 ![image](https://github.com/user-attachments/assets/b945a92e-2b31-4e02-b790-ad5dc23b4a35)
 
 
-### Création des VMs
+## Création des VMs
 Voilà les étapes pour créer une VM sur Proxmox, il existe deux bouton à cet effet, soit en faisant clic droit sur le nœud ou en utilisant le bouton en haut à droite. 
 ![image](https://github.com/user-attachments/assets/3aea3857-3f63-4d09-8857-4ebc5f51658b)
 
@@ -170,7 +170,7 @@ Dans l'onglet réseau on attribue le bridge lié à la VM. Dans le cas de VM1 et
 
 Toutes nos machines virtuelles sont crées de la même manière en modifiant bien les paramètres spécifique comme le nom et le bridge. Les pages que nous avons passé nous les avons laissé à leurs valeurs par défaut cependant l'onglet processeur et mémoire peuvent être modifiée selon les besoins. 
 
-### Ajout d'interface réseau pour VM0
+## Ajout d'interface réseau pour VM0
 Comme dit précédemment, lors de la création de la VM0 nous ne pouvons choisir qu'un seul bridge. C'est normal car nous ne disposons que d'une seule interface réseau. Pour règler ce problème il nous faut en folder view aller dans Machine virtuelle > la VM0 > Hardware (matériel) et d'ajouter deux interface réseaux lié au bridges 1 puis 2.
 ![image](https://github.com/user-attachments/assets/55bcdfc5-7486-4e88-92cd-3ad5471d2aa9)
 ![image](https://github.com/user-attachments/assets/47d8160a-c8c7-4387-8284-019790330284)
@@ -178,12 +178,12 @@ Comme dit précédemment, lors de la création de la VM0 nous ne pouvons choisir
 
 Passons à la configuration des VMs.
 
-### Démarrer et configurer les machines virtuelles
+## Démarrer et configurer les machines virtuelles
 
 Nous allons démarrer les machines virtuelles et les configurer, nous allons commencer par VM0 qui aura une installation légèrement différente des autres, en cause ses trois interfaces réseaux. 
 L'exemple qui suit montre l'installation de la VM0.
 
-#### Étapes d'installation de Debian via l'interface graphique :
+### Étapes d'installation de Debian via l'interface graphique :
 
 1. **Démarrer la machine virtuelle**
 On sélectionne l'option `Installation graphique`.
@@ -320,17 +320,17 @@ Une fois l'installation terminée la machine va démarrer et un boot effectué, 
 
 ![image](https://github.com/user-attachments/assets/a0ec1c78-9f58-4ad9-8c76-3aceeaae98a6)
 
-### Suite de la configuration
+## Suite de la configuration
 Nous pouvons soit configurer le routage sur la VM0 ou commencer par installer les autres VM, elle ne disposerons pas d'internet et n'aurons pas certains étapes de l'installation. Il est donc conseillé de commencer d'abord par la configuration de la VM0.
 
-### Configuration de VM0 routeur.
+## Configuration de VM0 routeur.
 Avant de commencer, n'oublions pas les basiques : 
 ``` bash
 sudo apt update
 sudo apt upgrade
 ```
 
-#### Configuration des interfaces réseau.
+### Configuration des interfaces réseau.
 
 La commande `ip a` nous montre que durant l'installation ens18 et le bridge 0 ont bien été configurés.
 
@@ -350,7 +350,7 @@ Nous utilisons la commande `systemctl restart networking` pour activer la config
 
 Pour permettre à la VM routeur de transférer les paquets entre les réseaux internes **192.168.1.0/24** et **192.168.2.0/24** et vers Internet, tu dois activer le routage IP.
 
-#### Activer le routage IP sur la VM routeur
+### Activer le routage IP sur la VM routeur
 a. Activer le routage temporairement :
 ```bash
 sysctl -w net.ipv4.ip_forward=1
@@ -369,7 +369,7 @@ sysctl -p
 
 Si sysctl n'est pas reconnue il nous ajouter cette commande puis réessayer : `export PATH=$PATH:/sbin:/usr/sbin`.
 
-#### Configurer la NAT sur la VM routeur pour l'accès Internet
+### Configurer la NAT sur la VM routeur pour l'accès Internet
 Nous allons avoir besoin d'installer une dépendance, effectuons la commande et plusieurs choix apparaitrons. Il faut choisir oui jusqu'a la fin de l'installation.
 ```bash
 apt install iptables-persistent
@@ -382,7 +382,7 @@ iptables-save > /etc/iptables/rules.v4
 iptables -L
 ```
 
-### Vérifications et tests de communications
+## Vérifications et tests de communications
 Maintenant que toutes les Machines virtuelles sont configurées et que la VM routeur est bien configurée nous allons procèder à des commandes de test afin de vérifier si notre réseau de machines fonctionne bien. 
 
 Dans VM0 on tape `ip route` et `ip a` : 
