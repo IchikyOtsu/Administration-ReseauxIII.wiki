@@ -85,26 +85,31 @@ Une fois l’installation terminée, Proxmox fournit une adresse IP pour accéde
 Sur Windows, cela se fait via le **Remote Desktop Protocol (RDP)**, un protocole permettant de se connecter à un serveur ou à un bureau distant.
 
 ![Connexion RDP](https://github.com/user-attachments/assets/6bfb0211-c167-4522-a556-fd620de35d51)
+
 _Figure 5: RDP sur Windows._
 
 L’adresse IP du jump pour l'hyperviseur 1 est **193.190.65.82:33891**.
 
 ![Connexion au jump via RDP](https://github.com/user-attachments/assets/f8747bf6-bd90-4270-8327-c79e53d14b58)
+
 _Figure 6: Connexion au jump via RDP._
 
 Vous verrez ensuite une fenêtre de connexion demandant un login et un mot de passe, qui sont généralement **stuGID** et le mot de passe modifié au début du laboratoire. **Si cela ne fonctionne pas, essayez le mot de passe par défaut Test1234**.
 
 ![Page de connexion au jump](https://github.com/user-attachments/assets/7ea34e9f-f964-45f8-ad12-48e4e073117c)
+
 _Figure 7: Page de connexion au jump._
 
 Une fois connecté, nous ouvrons un navigateur sur le Jump et saisissons l'IP donnée à la fin de l'installation de Proxmox sur **hyp-stu-111** pour accéder à l'authentification.
 
 ![Authentification à l'hyperviseur student](https://github.com/user-attachments/assets/bae67f37-7d68-4623-9aaf-53b80d139ab9)
+
 _Figure 8: Authentification à l'hyperviseur student._
 
 Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l’hyperviseur, car il s’agit d’une authentification liée à l’installation du système Debian. Nous utiliserons le login et le mot de passe définis lors de l'installation de Proxmox, c'est-à-dire root et le mot de passe choisi.
 
 ![Page de configuration Proxmox](https://github.com/user-attachments/assets/654f0931-2dc0-479c-af6f-99765e1cf431)
+
 _Figure 9: Page de configuration Proxmox hyp-stu-111._
 
 ## Configuration de hyp-stu-111
