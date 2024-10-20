@@ -382,6 +382,24 @@ iptables-save > /etc/iptables/rules.v4
 iptables -L
 ```
 
+### Vérifications et tests de communications
+Maintenant que toutes les Machines virtuelles sont configurées et que la VM routeur est bien configurée nous allons procèder à des commandes de test afin de vérifier si notre réseau de machines fonctionne bien. 
+
+Dans VM0 on tape `ip route` et `ip a` : 
+![image](https://github.com/user-attachments/assets/1f768db0-c173-4139-aa8d-3aee6505e044)
+
+On voit que tout est bien configuré, les routes et les interfaces. 
+
+Ensuite on va dans VM 1 et fait les commandes : 
+- `ping 8.8.8.8` qui vérifie que notre vm est bien reliée à internet.
+![image](https://github.com/user-attachments/assets/5d1ea849-98a2-42fc-b06a-4e4129228f5a)
+C'est un succès. Un traceroute nous apprend même que le ping passe par la gateway de la vm1 puis par la gateway du réseau de l'ephec. 
+![image](https://github.com/user-attachments/assets/f47766ad-ddd4-4622-a1ab-019fd4a7dcda)
+
+- `ping 192.168.2.10` qui vérifie si on arrive à ping la deuxième machine. 
+![image](https://github.com/user-attachments/assets/52e99f63-2c07-475c-88fb-a3f2e5afbecd)
+Un traceroute nous apprend que le ping passe bien par la passerelle donc l'interface du routeur VM0
+![image](https://github.com/user-attachments/assets/b30de9ea-25fc-47d1-9488-ebe0bc168dd7)
 
 
 # Problèmes rencontrés
@@ -394,11 +412,7 @@ _Erreur de connexion RDP._
 
 2. **Visibilité des VMs sur hyp-1** : Nous avons également rencontré un problème où nos hyperviseurs étudiants n’étaient plus visibles sur **hyp-1**, bien qu’ils soient toujours fonctionnels. Cela n'a pas affecté la progression du laboratoire car la configuration avait déjà été effectuée.
 
-# Tests de communication
-
-(Titres pour les étapes suivantes)
-
-# Conclusion
+3. **Problème de résolution DNS** : Lors de la première installation nous avons mal renseigner le serveur de nom ce qui nous à valu même avec l'interface vers internet activé de ne pas pouvoir effectuer la moindre commande d'upgrade. Pour règler le problème il suffit de faire nano /etc/resolv.conf et de modifier le nameserveur avec 8.8.8.8.
 
 # Références
 
