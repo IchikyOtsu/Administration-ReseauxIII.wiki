@@ -238,8 +238,6 @@ Notre masque de sous réseau sera un /24 (imposé sur le bridge 0).
 7. **Définir la passerelle par défaut**  
    Nous donnons ensuite la passerelle par défaut, nous configurons l'interface du bridge 0 donc ça sera 172.16.0.1, pour les autres VMs ça sera l'interface qui les relies à la VM0 que nous avons définit : 192.168.1.1 et .
 
-2.1.
-
    ![image](https://github.com/user-attachments/assets/b0926fff-fff4-4d7e-9a29-d7698188f391)
 
 8. **Configurer le serveur DNS**  
