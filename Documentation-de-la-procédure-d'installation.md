@@ -113,9 +113,7 @@ _Figure 8: Authentification à l'hyperviseur student_
 
 Nous utilisons cette fois l’authentification **Linux PAM** pour accéder à l’hyperviseur, car il s’agit d’une authentification liée à l’installation du système Debian. Nous utiliserons le login et le mot de passe définis lors de l'installation de ProxMox. C'est à dire root et le mot de passe définit. Une fois fait nous arrivons sur une page de configuration.
 
-![image](https://github.com/user-attachments/assets/654f0931-2dc0-479c-af6f-99765e1cf431
-
-)
+![image](https://github.com/user-attachments/assets/654f0931-2dc0-479c-af6f-99765e1cf431)
 
 _Figure 9: Page de configuration Proxmox hyp-stu-111_
 
