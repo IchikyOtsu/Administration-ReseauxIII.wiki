@@ -8,7 +8,7 @@ Voici un résumé du laboratoire sur le clustering et le SAN pour le wiki GitHub
 Dans ce laboratoire, nous configurons un cluster composé de deux serveurs Proxmox pour assurer la haute disponibilité, la répartition de charge et la scalabilité. Ce cluster inclut un système de stockage en réseau (SAN) afin de permettre un partage de stockage entre hyperviseurs.
 
 #### Préparation
-1. **Prérequis** : Assurez-vous d’avoir au moins deux machines Debian et un second Proxmox installé sur une VM.
+1. **Prérequis** : Assurez-vous d’avoir au moins deux machines Debian et un second Proxmox installé sur une VM. (voir TP1)
 2. **Configuration du réseau** :
    - **Bridge Management** : Attribuez une interface dédiée au management.
    - **Bridge LAN** : Ajoutez une interface pour la connexion au LAN.
