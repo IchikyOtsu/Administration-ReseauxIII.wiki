@@ -1,6 +1,4 @@
-Voici un résumé du laboratoire sur le clustering et le SAN pour le wiki GitHub. Je peux aussi créer des images d'illustration si nécessaire.
 
----
 
 ### Labo 2 : Clustering et SAN
 
