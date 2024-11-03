@@ -18,18 +18,35 @@ Dans ce laboratoire, nous configurons un cluster composé de deux serveurs Proxm
 
 1. **Configuration réseau** :
    - Créez trois bridges sur chaque Proxmox :
-     - **Bridge SAN** : Utilisez l’adresse 10.250.HYPID.X pour le réseau SAN.
+     - **Bridge SAN** : Utilisez l’adresse 10.250.1.11 pour le réseau SAN.
+
      - **Bridge Migration** : Adressez-le pour le réseau de migration.
+
      - **Bridge LAN** : Activez les VLANs sans lui assigner d'IP.
+
+![Capture d’écran 2024-11-03 234014](https://github.com/user-attachments/assets/e6439082-39d6-4733-83a0-d2f122018c74)
+
+![Capture d’écran 2024-11-03 234056](https://github.com/user-attachments/assets/0bac94c3-bf37-4701-9049-b9a0c6d891bb)
+
+![Capture d’écran 2024-11-03 234137](https://github.com/user-attachments/assets/575a8b1c-8927-4278-aeeb-3cab0827c786)
 
 2. **Création du Cluster** :
    - Sur le premier hyperviseur, créez un cluster (Datacenter > Cluster > Create Cluster).
    - Utilisez les informations de jointure pour intégrer le second hyperviseur au cluster.
    - Configurez le réseau de migration pour les transferts de machines.
 
+
+![Capture d’écran 2024-11-03 235145](https://github.com/user-attachments/assets/f689291c-85e4-410c-ae04-94563bfb217c)
+
+
 3. **Configuration du SAN** :
-   - Créez un espace de stockage iSCSI (Datacenter > Storage > Add > iSCSI) avec le portail à l'adresse IP 10.250.HYPID.1.
+   - Créez un espace de stockage iSCSI (Datacenter > Storage > Add > iSCSI) avec le portail à l'adresse IP 10.250.1.1.
    - Configurez un LVM partagé sur ce disque iSCSI pour une meilleure gestion des ressources de stockage.
+
+![Capture d’écran 2024-11-03 235439](https://github.com/user-attachments/assets/53929043-dc95-4e99-999a-591908d031b2)
+
+![Capture d’écran 2024-11-03 235624](https://github.com/user-attachments/assets/f6987e02-a942-4e2d-8fea-22a86d38abef)
+
 
 #### Validation
 - **Test de Ping** : Assurez-vous que les machines du cluster peuvent se pinger.
