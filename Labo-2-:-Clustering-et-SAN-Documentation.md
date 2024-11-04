@@ -32,7 +32,8 @@ Remarque : Pour trouver l'interface correspondante au bon réseau il faut regard
 
 ![Capture d'écran 2024-11-04 012548](https://github.com/user-attachments/assets/c7ad617b-8a76-436e-b26a-58e9505635bc)
 
-![Capture d'écran 2024-11-04 012548](https://github.com/user-attachments/assets/007fab6e-0ba5-4351-994e-04a14eab0482)
+![Capture d'écran 2024-11-04 012542](https://github.com/user-attachments/assets/cadc3b5f-f834-40e0-ac40-3ec84e5fab32)
+
 
 
 - **Bridge Migration** : Adressez-le pour le réseau de migration.
