@@ -28,28 +28,56 @@ Nous avons créé trois bridges sur chaqu'un Proxmox :
    - Lié à l'interface physique connectée au réseau _san_
    - Avec un MTU à 9000
 
+![Capture d’écran 2024-11-03 234014](https://github.com/user-attachments/assets/e6439082-39d6-4733-83a0-d2f122018c74)
+
 Remarque : Pour trouver l'interface correspondante au bon réseau il faut regarder dans l'onglet hardware des hyperviseurs de `hyp-01.lssystem.be` et comparer les adresses MAC : 
 
 ![image](https://github.com/user-attachments/assets/cc9acd33-9fb7-4a72-a8db-7a3afe484292)
 
 ![Capture d'écran 2024-11-04 012542](https://github.com/user-attachments/assets/cadc3b5f-f834-40e0-ac40-3ec84e5fab32)
 
-
-
-- **Bridge Migration** : Adressez-le pour le réseau de migration.
-
-- **Bridge LAN** : Activez les VLANs sans lui assigner d'IP.
-
-![Capture d’écran 2024-11-03 234014](https://github.com/user-attachments/assets/e6439082-39d6-4733-83a0-d2f122018c74)
+- **Bridge Migration** : 
+   - Avec l'ip 10.250.11.11 et .211
+   - En comparant l'adresse MAC on connecte au réseau _mig_ via la bonne interface
 
 ![Capture d’écran 2024-11-03 234056](https://github.com/user-attachments/assets/0bac94c3-bf37-4701-9049-b9a0c6d891bb)
 
+- **Bridge LAN** :
+   - On ne lui donne pas d'IP
+   - On active les VLANs
+   - En comparant l'adresse MAC on connecte au réseau _lan_ via la bonne interface
+
 ![Capture d’écran 2024-11-03 234137](https://github.com/user-attachments/assets/575a8b1c-8927-4278-aeeb-3cab0827c786)
 
-2. **Création du Cluster** :
-   - Sur le premier hyperviseur, créez un cluster (Datacenter > Cluster > Create Cluster).
-   - Utilisez les informations de jointure pour intégrer le second hyperviseur au cluster.
-   - Configurez le réseau de migration pour les transferts de machines.
+Et bien sur on n'oublie pas d'**appliquer la nouvelle configuration** à chaque machine. Voilà à quoi ressemble notre configuration finale : 
+
+![image](https://github.com/user-attachments/assets/3581e7b9-2765-4d2a-b19b-ea75ec65261a)
+
+
+
+
+
+# **Création du Cluster** :
+Sur le **premier** hyperviseur, on crée un cluster dans l'onglet **Datacenter > Cluster > Create Cluster**. 
+
+![image](https://github.com/user-attachments/assets/c0c1e373-d4e8-462d-914d-be7423e721a9)
+
+On le nomme cluster-11 et on choisit le bridge de migration pour joindre le cluster. 
+
+![Create-a-cluster-in-Proxmox-VE](https://github.com/user-attachments/assets/843837cd-91dd-4efc-84e6-c0322bd6d117)
+
+Dans l'onglet **Datacenter > Cluster > Join Information** à droite du bouton de création (une fois que la création à été effectuée) on récupère les informations qui permettrons au deuxième hyperviseur de rejoindre le cluster. 
+
+![image](https://github.com/user-attachments/assets/a3f5c275-70ec-41c3-ab9b-92c64a68c255)
+
+**Datacenter > Cluster > Join Cluster**, nous permet d'utiliser les informations sur le deuxième hyperviseur afin de rejoindre le cluster. Voilà une image du résultat final avec les trois bouton nécessaires aux étapes précédentes.
+
+![image](https://github.com/user-attachments/assets/a673907d-b188-416f-9424-d0fe64247565)
+
+Enfin il nous faut configurer le cluster dans l'onglet **Datacenter > Options > Migration Settings** pour utiliser le réseau migration lorsqu’il migre des machines.
+
+![image](https://github.com/user-attachments/assets/9fe4386b-8b6a-46bb-b294-650140f88f5a)
+
 
 
 ![Capture d’écran 2024-11-03 235145](https://github.com/user-attachments/assets/f689291c-85e4-410c-ae04-94563bfb217c)
