@@ -134,23 +134,7 @@ Le **MTU (Maximum Transmission Unit)** représente la taille maximale, en octets
 
 # Bibliographie
 
-**Proxmox VE Documentation** :
-   - Proxmox Virtual Environment. *Official Proxmox VE Documentation*.
-   - URL : [https://pve.proxmox.com/pve-docs/](https://pve.proxmox.com/pve-docs/)
+**NetApp. iSCSI Best Practices: Solutions to Real-World Deployment Challenges.** : 
 
-**iSCSI Storage Configuration** :
-   - Open iSCSI. *iSCSI Initiator and Target Configuration*.
-   - URL : [https://linux.die.net/man/8/iscsiadm](https://linux.die.net/man/8/iscsiadm)
-
-**Performance Tuning in Proxmox VE** :
-   - Tom's IT Pro. *Best Practices for Performance Optimization in Proxmox VE*.
-   - URL : [https://www.tomsitpro.com/articles/proxmox-performance-tuning](https://www.tomsitpro.com/articles/proxmox-performance-tuning)
-
-**SAN Storage Essentials** :
-   - Storage Networking Industry Association (SNIA). *Introduction to SAN Architecture and Design*.
-   - URL : [https://www.snia.org/education/storage-networking](https://www.snia.org/education/storage-networking)
-
-**Cisco Systems. Optimizing MTU Settings for Improved Network Performance.** : 
-
-   - URL : https://www.cisco.com/c/en/us/support/docs/ip/maximum-transmission-unit-mtu/
+   - URL : https://www.netapp.com/blog/iscsi-best-practices-solutions-to-real-world-deployment-challenges/
 
