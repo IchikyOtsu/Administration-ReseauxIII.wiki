@@ -4,6 +4,6 @@ Bienvenue sur le Wiki des TPs d'Administration des Réseaux III à l'EPHEC. Ce w
 
 ## Table des matières
 1. [Accéder à la documentation complète du TP 1 ](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Documentation-de-la-proc%C3%A9dure-d'installation)
-2. [Accéder à la documentation complète du TP 2](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/TP2)
+2. [Accéder à la documentation complète du TP 2](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation)
 
 
