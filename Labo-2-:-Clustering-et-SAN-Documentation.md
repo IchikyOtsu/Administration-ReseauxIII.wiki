@@ -78,12 +78,7 @@ Enfin il nous faut configurer le cluster dans l'onglet **Datacenter > Options > 
 
 ![image](https://github.com/user-attachments/assets/9fe4386b-8b6a-46bb-b294-650140f88f5a)
 
-
-
-![Capture d’écran 2024-11-03 235145](https://github.com/user-attachments/assets/f689291c-85e4-410c-ae04-94563bfb217c)
-
-
-3. **Configuration du SAN** :
+# **Configuration du SAN** :
    - Créez un espace de stockage iSCSI (Datacenter > Storage > Add > iSCSI) avec le portail à l'adresse IP 10.250.1.1.
    - Configurez un LVM partagé sur ce disque iSCSI pour une meilleure gestion des ressources de stockage.
 
