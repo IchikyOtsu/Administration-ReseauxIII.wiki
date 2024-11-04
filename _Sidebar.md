@@ -4,4 +4,4 @@
 - **1. Documentation TP 1**
   - [TP 1](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Documentation-de-la-proc%C3%A9dure-d'installation)
 - **2. Documentation TP 2**
-  - [TP2](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/TP2)
+  - [TP2](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation)
