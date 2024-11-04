@@ -123,7 +123,7 @@ Même après une migration, le ping fonctionne toujours :
 
 # Explication de l'utilisation de MTU 9000 pour SAN
 
-_Source : _
+_Source_ : [iSCSI Best Practice](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation#netapp-iscsi-best-practices-solutions-to-real-world-deployment-challenges-)
 
 Le **MTU (Maximum Transmission Unit)** représente la taille maximale, en octets, d'un paquet de données qui peut être transmis sur un réseau sans fragmentation. Par défaut, l'interface réseau utilise souvent un MTU de 1500 octets. Cependant, dans le cas des réseaux de stockage tels que le SAN (Storage Area Network), l'utilisation d'un **MTU de 9000 octets**, communément appelé **"Jumbo Frames"**, est recommandée.
 
