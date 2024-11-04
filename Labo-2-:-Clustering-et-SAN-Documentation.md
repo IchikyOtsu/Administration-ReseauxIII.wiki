@@ -26,7 +26,7 @@ Nous avons créé trois bridges sur chaque Proxmox :
 - **Le Bridge SAN** : 
    - Avec l'IP `10.250.1.11` et `.211`
    - Lié à l'interface physique connectée au réseau _san_
-   - Avec un MTU de 9000
+   - Avec un MTU configuré à 9000 pour optimiser la transmission des données volumineuses sur le réseau SAN. Vous trouverez une explication détaillée à la fin.
 
 ![Capture d’écran 2024-11-03 234014](https://github.com/user-attachments/assets/e6439082-39d6-4733-83a0-d2f122018c74)
 
@@ -121,4 +121,36 @@ Même après une migration, le ping fonctionne toujours :
 ![image](https://github.com/user-attachments/assets/a0dcf0db-7754-4b37-ad04-0e1bbbf0b290)
 
 
+# Explication de l'utilisation de MTU 9000 pour SAN
+
+Le **MTU (Maximum Transmission Unit)** représente la taille maximale, en octets, d'un paquet de données qui peut être transmis sur un réseau sans fragmentation. Par défaut, l'interface réseau utilise souvent un MTU de 1500 octets. Cependant, dans le cas des réseaux de stockage tels que le SAN (Storage Area Network), l'utilisation d'un **MTU de 9000 octets**, communément appelé **"Jumbo Frames"**, est recommandée.
+
+#### Avantages de l'utilisation de MTU 9000 dans un SAN :
+1. **Amélioration de la performance** : L'augmentation de la taille du MTU réduit le nombre de paquets envoyés pour transférer la même quantité de données. Cela se traduit par une réduction de la surcharge de traitement sur les équipements réseau (switches, serveurs) et les hôtes. Les performances globales du SAN s'améliorent, particulièrement lorsqu'il s'agit de transferts de gros volumes de données.
+
+2. **Réduction de la latence** : Moins de paquets signifie moins de traitement par les équipements, ce qui contribue à réduire la latence globale du réseau. Cette réduction est particulièrement bénéfique dans un SAN, où des temps de réponse rapides sont essentiels pour les opérations de lecture/écriture sur le stockage.
+
+3. **Utilisation optimale de la bande passante** : Les Jumbo Frames permettent de maximiser l'utilisation de la bande passante disponible, car chaque paquet transporte plus de données. Cela est particulièrement pertinent pour les environnements de stockage, où le flux de données est souvent important.
+
+# Bibliographie
+
+**Proxmox VE Documentation** :
+   - Proxmox Virtual Environment. *Official Proxmox VE Documentation*.
+   - URL : [https://pve.proxmox.com/pve-docs/](https://pve.proxmox.com/pve-docs/)
+
+**iSCSI Storage Configuration** :
+   - Open iSCSI. *iSCSI Initiator and Target Configuration*.
+   - URL : [https://linux.die.net/man/8/iscsiadm](https://linux.die.net/man/8/iscsiadm)
+
+**Performance Tuning in Proxmox VE** :
+   - Tom's IT Pro. *Best Practices for Performance Optimization in Proxmox VE*.
+   - URL : [https://www.tomsitpro.com/articles/proxmox-performance-tuning](https://www.tomsitpro.com/articles/proxmox-performance-tuning)
+
+**SAN Storage Essentials** :
+   - Storage Networking Industry Association (SNIA). *Introduction to SAN Architecture and Design*.
+   - URL : [https://www.snia.org/education/storage-networking](https://www.snia.org/education/storage-networking)
+
+**Cisco Systems. Optimizing MTU Settings for Improved Network Performance.** : 
+
+   - URL : https://www.cisco.com/c/en/us/support/docs/ip/maximum-transmission-unit-mtu/
 
