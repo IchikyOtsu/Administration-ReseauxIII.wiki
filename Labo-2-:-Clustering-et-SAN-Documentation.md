@@ -123,9 +123,11 @@ Même après une migration, le ping fonctionne toujours :
 
 # Explication de l'utilisation de MTU 9000 pour SAN
 
+_Source : _
+
 Le **MTU (Maximum Transmission Unit)** représente la taille maximale, en octets, d'un paquet de données qui peut être transmis sur un réseau sans fragmentation. Par défaut, l'interface réseau utilise souvent un MTU de 1500 octets. Cependant, dans le cas des réseaux de stockage tels que le SAN (Storage Area Network), l'utilisation d'un **MTU de 9000 octets**, communément appelé **"Jumbo Frames"**, est recommandée.
 
-#### Avantages de l'utilisation de MTU 9000 dans un SAN :
+## Avantages de l'utilisation de MTU 9000 dans un SAN :
 1. **Amélioration de la performance** : L'augmentation de la taille du MTU réduit le nombre de paquets envoyés pour transférer la même quantité de données. Cela se traduit par une réduction de la surcharge de traitement sur les équipements réseau (switches, serveurs) et les hôtes. Les performances globales du SAN s'améliorent, particulièrement lorsqu'il s'agit de transferts de gros volumes de données.
 
 2. **Réduction de la latence** : Moins de paquets signifie moins de traitement par les équipements, ce qui contribue à réduire la latence globale du réseau. Cette réduction est particulièrement bénéfique dans un SAN, où des temps de réponse rapides sont essentiels pour les opérations de lecture/écriture sur le stockage.
@@ -134,7 +136,10 @@ Le **MTU (Maximum Transmission Unit)** représente la taille maximale, en octets
 
 # Bibliographie
 
-**NetApp. iSCSI Best Practices: Solutions to Real-World Deployment Challenges.** : 
+#### **Documentation officielle de Proxmox** : 
+   - URL : https://pve.proxmox.com/pve-docs/
+
+#### **NetApp. iSCSI Best Practices: Solutions to Real-World Deployment Challenges.** : 
 
    - URL : https://www.netapp.com/blog/iscsi-best-practices-solutions-to-real-world-deployment-challenges/
 
