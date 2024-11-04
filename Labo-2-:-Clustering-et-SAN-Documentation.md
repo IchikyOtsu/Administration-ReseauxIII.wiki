@@ -7,7 +7,7 @@ Dans ce laboratoire, nous configurons un cluster composé de deux serveurs Proxm
 3. **Repositories** : Lorsque nous installons proxmox, l’installateur configure le système d’exploitation pour utiliser les repositories payant de proxmox. Il est possible de modifier cela pour avoir les mises à jour de sécurité proxmox sans devoir payer le support ; il suffit d’utiliser les repositories ad-hoc.
 Pour ce faire, nous avons dus nous connecter en cli à chacun de vos proxmox , puis :
    - Supprimer le contenu du dossier /etc/apt/sources.list.d/*
-   - Remplacez le contenu du fichier /etc/apt/sources.list avec le contenu ci-dessous: 
+   - Remplacer le contenu du fichier /etc/apt/sources.list avec le contenu ci-dessous: 
 
 ```
 deb http://ftp.debian.org/debian bookworm main contrib
@@ -19,15 +19,25 @@ deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
 
-#### Étapes de Configuration
+# Préparation du réseau
+Depuis le jump nous nous sommes connecté au GUI de nos deux hyperviseurs proxmox
 
-1. **Configuration réseau** :
-   - Créez trois bridges sur chaque Proxmox :
-     - **Bridge SAN** : Utilisez l’adresse 10.250.1.11 pour le réseau SAN.
+Nous avons créé trois bridges sur chaqu'un Proxmox :
+- **Le Bridge SAN** : 
+   - Avec l'ip 10.250.1.11 et .211
+   - Lié à l'interface physique connectée au réseau _san_
+   - Avec un MTU à 9000
 
-     - **Bridge Migration** : Adressez-le pour le réseau de migration.
+Remarque : Pour trouver l'interface correspondante au bon réseau il faut regarder dans l'onglet hardware des hyperviseurs de `hyp-01.lssystem.be` et comparer les adresses MAC : 
 
-     - **Bridge LAN** : Activez les VLANs sans lui assigner d'IP.
+![Capture d'écran 2024-11-04 012548](https://github.com/user-attachments/assets/c7ad617b-8a76-436e-b26a-58e9505635bc)
+
+![Capture d'écran 2024-11-04 012548](https://github.com/user-attachments/assets/007fab6e-0ba5-4351-994e-04a14eab0482)
+
+
+- **Bridge Migration** : Adressez-le pour le réseau de migration.
+
+- **Bridge LAN** : Activez les VLANs sans lui assigner d'IP.
 
 ![Capture d’écran 2024-11-03 234014](https://github.com/user-attachments/assets/e6439082-39d6-4733-83a0-d2f122018c74)
 
