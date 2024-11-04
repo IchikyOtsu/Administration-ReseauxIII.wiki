@@ -1,16 +1,23 @@
+# Introduction
+Dans ce laboratoire, nous configurons un cluster composé de deux serveurs Proxmox pour assurer la haute disponibilité, la répartition de charge, la scalabilité ainsi que la gestion centralisée. Ce cluster inclut un système de stockage en réseau (SAN) afin de permettre un partage de stockage entre hyperviseurs.
 
+# Prérequis
+1. **VMs** : Il nous faut utiliser au moins deux des Machines virtuelles du labo précédent. (voir [TP 1](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Documentation-de-la-proc%C3%A9dure-d'installation))
+2. **Un second Proxmox** : Un deuxième hyperviseur à été mis à notre disposition, l'installation est la même que lors du laboratoire 1 (voir le lien ci dessus).
+3. **Repositories** : Lorsque nous installons proxmox, l’installateur configure le système d’exploitation pour utiliser les repositories payant de proxmox. Il est possible de modifier cela pour avoir les mises à jour de sécurité proxmox sans devoir payer le support ; il suffit d’utiliser les repositories ad-hoc.
+Pour ce faire, nous avons dus nous connecter en cli à chacun de vos proxmox , puis :
+   - Supprimer le contenu du dossier /etc/apt/sources.list.d/*
+   - Remplacez le contenu du fichier /etc/apt/sources.list avec le contenu ci-dessous: 
 
-### Labo 2 : Clustering et SAN
-
-#### Introduction
-Dans ce laboratoire, nous configurons un cluster composé de deux serveurs Proxmox pour assurer la haute disponibilité, la répartition de charge et la scalabilité. Ce cluster inclut un système de stockage en réseau (SAN) afin de permettre un partage de stockage entre hyperviseurs.
-
-#### Préparation
-1. **Prérequis** : Assurez-vous d’avoir au moins deux machines Debian et un second Proxmox installé sur une VM. (voir [TP 1](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Documentation-de-la-proc%C3%A9dure-d'installation))
-2. **Configuration du réseau** :
-   - **Bridge Management** : Attribuez une interface dédiée au management.
-   - **Bridge LAN** : Ajoutez une interface pour la connexion au LAN.
-   - **MTU** : Configurez une MTU de 9000 pour améliorer la performance réseau.
+```
+deb http://ftp.debian.org/debian bookworm main contrib
+deb http://ftp.debian.org/debian bookworm-updates main contrib
+# Proxmox VE pve-no-subscription repository provided by proxmox.com,
+# NOT recommended for production use
+deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
+# security updates
+deb http://security.debian.org/debian-security bookworm-security main contrib
+```
 
 #### Étapes de Configuration
 
