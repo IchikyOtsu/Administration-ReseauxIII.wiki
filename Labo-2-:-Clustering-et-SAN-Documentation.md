@@ -30,7 +30,7 @@ Nous avons créé trois bridges sur chaqu'un Proxmox :
 
 Remarque : Pour trouver l'interface correspondante au bon réseau il faut regarder dans l'onglet hardware des hyperviseurs de `hyp-01.lssystem.be` et comparer les adresses MAC : 
 
-![Capture d'écran 2024-11-04 012548](https://github.com/user-attachments/assets/c7ad617b-8a76-436e-b26a-58e9505635bc)
+![image](https://github.com/user-attachments/assets/cc9acd33-9fb7-4a72-a8db-7a3afe484292)
 
 ![Capture d'écran 2024-11-04 012542](https://github.com/user-attachments/assets/cadc3b5f-f834-40e0-ac40-3ec84e5fab32)
 
