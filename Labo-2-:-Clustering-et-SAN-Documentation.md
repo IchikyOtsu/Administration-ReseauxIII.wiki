@@ -18,6 +18,7 @@ deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
 # security updates
 deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
+Ensuite on peut utiliser `apt update` pour télécharger les packets des sources spécifiées.
 
 # Préparation du réseau
 Depuis la machine jump, nous nous sommes connectés au GUI de nos deux hyperviseurs Proxmox.
