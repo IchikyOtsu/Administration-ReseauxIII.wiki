@@ -93,31 +93,32 @@ Au même endroit, on crée cette fois un nouveau LVM (**Datacenter > Storage > A
 
 # Validation 
 
-Premièrement on commence par vérifier si la connectivité de nos machines sont opérationnelles avec un simple `ping` ou `traceroute`. Les machines communiquent bien entre elles. 
+Premièrement, nous commençons par vérifier si la connectivité de nos machines est opérationnelle avec un simple `ping` ou `traceroute`. Les machines communiquent bien entre elles. 
 ![image](https://github.com/user-attachments/assets/69378e4d-0849-433f-a700-ff8785021ed6)
 
-Avant de continuer il faut bien passer les interfaces réseaux de la VM1, VM2 et les deux interfaces du routeur VM0 vers le bridge lan (en laissant bien la troisième vers internet) Le réseau lan va permettre aux VM de toujours pouvoir communiquer entre elles car lan est connectée entre les différents hyperviseurs. 
+Avant de continuer, il est important de passer les interfaces réseau de la VM1, VM2 et les deux interfaces du routeur VM0 vers le bridge `lan` (en laissant la troisième interface vers Internet). Le réseau `lan` permettra aux VMs de toujours pouvoir communiquer entre elles, car `lan` est connecté entre les différents hyperviseurs. 
 
-On tente de migrer un machine vers l'autre hyperviseur en utilisant clic droit sur une VM puis _migrer_. Ensuite on choisit le noeud cible et le sotckage LMV.
+Ensuite, nous tentons de migrer une machine vers l'autre hyperviseur en faisant un clic droit sur une VM puis en sélectionnant _Migrer_. Ensuite, nous choisissons le nœud cible et le stockage LVM.
 
 ![image](https://github.com/user-attachments/assets/e4e5b4f6-51c4-4a3f-80ac-f36e567e6738)
 
 ![image](https://github.com/user-attachments/assets/7fad892d-92c5-4ba8-a924-dc874097aa40)
 
-Le premier test fus un échec pour nous à cause d'une erreur disant : _Can't migrate VM with local CD/DVD_ En résumé on ne peux pas migrer la VM avec un stockage local ce qui est normal et va à contre sens du principe de la migration et du stockage partagé. 
+Le premier test a échoué pour nous à cause d'une erreur indiquant : _Can't migrate VM with local CD/DVD_. En résumé, il est impossible de migrer la VM avec un stockage local, ce qui est normal et contraire au principe de la migration et du stockage partagé. 
 
 ![Capture d'écran 2024-11-02 143523](https://github.com/user-attachments/assets/57d4c39f-4f04-4ee0-954e-0fee0c9f80a4)
 
-Il suffit d'aller dans la VM puis dans son Hardware et de passer le lecteur CD DVD en _N'utiliser aucun média_
+Il suffit d'aller dans la VM, puis dans son matériel (Hardware) et de passer le lecteur CD/DVD en _N'utiliser aucun média_.
 
 ![Capture d'écran 2024-11-02 144815](https://github.com/user-attachments/assets/f8c56b59-d991-470f-abf9-bc9f06691da7)
 
-On peux ensuite réessayer et tout devrais fonctionner, si vous avez une erreur qui dit que vmbr1 ou 2 n'existe pas sur l'autre hyperviseir c'est que vous n'avez pas fait l'étape ou vous deviez diriger les interfaces vers le réseau lan. 
+Nous pouvons ensuite réessayer, et tout devrait fonctionner. Si vous rencontrez une erreur indiquant que `vmbr1` ou `vmbr2` n'existe pas sur l'autre hyperviseur, c'est que vous n'avez pas effectué l'étape où il fallait rediriger les interfaces vers le réseau `lan`.
 
-Voilà un résultat sans erreur.
+Voici un résultat sans erreur.
 ![image](https://github.com/user-attachments/assets/1502658c-7a69-468b-8426-5e64a6dd4cc1)
 
-Même après une migration le ping fonctionne toujours : 
+Même après une migration, le ping fonctionne toujours : 
 ![image](https://github.com/user-attachments/assets/a0dcf0db-7754-4b37-ad04-0e1bbbf0b290)
+
 
 
