@@ -53,8 +53,18 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 3. Installer les rôles et fonctionnalités :
    - Active Directory Domain Services
+
+![Capture d'écran 2024-11-15 220249](https://github.com/user-attachments/assets/afac00cc-9c8e-4fcc-b62a-1494f020de95)
+
    - DNS
    - DHCP
+
+![Capture d'écran 2024-11-15 223617](https://github.com/user-attachments/assets/3d8bcd96-af74-4f65-9098-651b003c810a)
+
+![Capture d'écran 2024-11-17 145954](https://github.com/user-attachments/assets/d8e2ee09-d4a9-44d0-a8dd-eb2c804ae2ce)
+
+![Capture d'écran 2024-11-17 152147](https://github.com/user-attachments/assets/80757e5e-97bc-4685-b7ee-9a891685665d)
+
    - File sharing
 4. Promouvoir le serveur en tant que Domain Controller avec un domaine sous le TLD `formation.lab`.
 5. Vérifications :
