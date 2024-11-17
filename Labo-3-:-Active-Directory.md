@@ -33,6 +33,8 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/a56b71c0-77d2-4da9-9c72-632b0bf178e7)
 
+![Capture d'écran 2024-11-17 155237](https://github.com/user-attachments/assets/f5d40ce0-4138-4776-9761-17b3210b5965)
+
 ![Capture d'écran 2024-11-17 155245](https://github.com/user-attachments/assets/cdb9b9b0-459b-432e-b2eb-69ac6b917b8e)
 
 2. Configurer les réseaux et VLANs un routeur Linux.
