@@ -98,7 +98,7 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
   - Groupes
   - Ordinateurs
 
-![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/01c7985c-cd2e-4b9e-8800-fcd3c8ebb18a)
+![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
 
 ![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
 
