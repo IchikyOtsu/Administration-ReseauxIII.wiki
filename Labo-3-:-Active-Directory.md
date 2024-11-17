@@ -30,6 +30,9 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 1. Déployer deux machines virtuelles :
    - Une pour le serveur (Domain Controller).
    - Une pour le poste client.
+
+![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/a56b71c0-77d2-4da9-9c72-632b0bf178e7)
+
 2. Configurer les réseaux et VLANs un routeur Linux.
 3. Installation de Windows Server 2022 :
    - Assurez-vous de disposer des drivers virtio pour Windows.
