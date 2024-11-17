@@ -54,6 +54,9 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ![Capture d'écran 2024-11-15 214500](https://github.com/user-attachments/assets/5601b689-44d5-4d64-9d34-9ef06b2e1658)
 
+![Capture d'écran 2024-11-15 214533](https://github.com/user-attachments/assets/7256926d-ebfb-41b6-9dd6-6e47b51b6f21)
+
+![Capture d'écran 2024-11-15 214515](https://github.com/user-attachments/assets/8eaadb39-4401-4b8a-a049-10bd5a4d9a9d)
 
 ---
 
@@ -108,9 +111,11 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
   - Groupes
   - Ordinateurs
 
-![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
+![Capture d'écran 2024-11-15 222143](https://github.com/user-attachments/assets/93762524-eaa5-48ce-bab3-2a0c0e79bcef)
 
-![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
+![Capture d'écran 2024-11-17 150415](https://github.com/user-attachments/assets/4be31457-5536-4047-9403-673a95058740)
+
+![Capture d'écran 2024-11-17 150949](https://github.com/user-attachments/assets/0cbdb869-5853-4dfa-a00a-9a73653734e2)
 
 #### Ajout d'utilisateurs et de groupes
 - Créer un utilisateur (nos utilisateurs) dans l’OU "Utilisateurs".
@@ -121,6 +126,10 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 2. Joindre le domaine.
 3. Déplacer la machine dans l’OU "Ordinateurs".
 4. Vérifier l’accès utilisateur.
+
+![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
+
+![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
 
 ---
 
@@ -143,3 +152,14 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 ### Références
 - [Documentation Active Directory de M. Batugowski](#)
 - [Tutoriel VLAN et sous-réseaux](#)
+
+### Problèmes
+
+![Capture d'écran 2024-11-15 213507](https://github.com/user-attachments/assets/731a4a21-4f11-43dc-8d7d-e9816a812cf0)
+
+![Capture d'écran 2024-11-17 152319](https://github.com/user-attachments/assets/21d0dad9-10f9-4d32-ba95-c2c47ad6331b)
+
+![Capture d'écran 2024-11-17 150452](https://github.com/user-attachments/assets/bc6b2a95-3501-463f-bcd8-423ce0875e72)
+
+![Capture d'écran 2024-11-15 221056](https://github.com/user-attachments/assets/8bbe9266-fe50-4765-b3d8-d9696bd23432)
+
