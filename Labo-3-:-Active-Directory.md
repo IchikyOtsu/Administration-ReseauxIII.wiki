@@ -33,6 +33,8 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/a56b71c0-77d2-4da9-9c72-632b0bf178e7)
 
+![Capture d'écran 2024-11-17 155245](https://github.com/user-attachments/assets/cdb9b9b0-459b-432e-b2eb-69ac6b917b8e)
+
 2. Configurer les réseaux et VLANs un routeur Linux.
 3. Installation de Windows Server 2022 :
    - Assurez-vous de disposer des drivers virtio pour Windows.
@@ -47,6 +49,9 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ### Configuration du domaine
 1. Modifier le nom du serveur et configurer le fuseau horaire.
+
+![Capture d'écran 2024-11-17 161107](https://github.com/user-attachments/assets/dc79f45d-3884-4859-a92d-fbe4d22d5bbd)
+
 2. Attribuer une adresse IP statique.
 
 ![Capture d'écran 2024-11-15 215838](https://github.com/user-attachments/assets/083a4323-a9b4-4fbe-b9d8-d14e0051ba5b)
@@ -56,7 +61,12 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ![Capture d'écran 2024-11-15 220249](https://github.com/user-attachments/assets/afac00cc-9c8e-4fcc-b62a-1494f020de95)
 
-   - DNS
+   - DNS  
+
+![Capture d'écran 2024-11-17 163044](https://github.com/user-attachments/assets/9f64eda6-d63f-4ae8-b28e-48f7525cf17e)
+
+![Capture d'écran 2024-11-17 162750](https://github.com/user-attachments/assets/1d461865-3086-42e5-9708-8e76ec2f7c8e)
+
    - DHCP
 
 ![Capture d'écran 2024-11-15 223617](https://github.com/user-attachments/assets/3d8bcd96-af74-4f65-9098-651b003c810a)
@@ -65,7 +75,14 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ![Capture d'écran 2024-11-17 152147](https://github.com/user-attachments/assets/80757e5e-97bc-4685-b7ee-9a891685665d)
 
-   - File sharing
+![Capture d'écran 2024-11-17 161816](https://github.com/user-attachments/assets/5b1480fb-50ed-4408-b40f-c9d3cdad3e72)
+
+   - File sharing  
+
+![Capture d'écran 2024-11-17 171439](https://github.com/user-attachments/assets/98cc7b80-73db-4d0e-84a9-0e6b94610124)
+
+![Capture d'écran 2024-11-17 172054](https://github.com/user-attachments/assets/caa199ad-bc39-4e6f-9299-7cb7748629db)
+
 4. Promouvoir le serveur en tant que Domain Controller avec un domaine sous le TLD `formation.lab`.
 5. Vérifications :
    - `dcdiag`
@@ -80,6 +97,10 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
   - Utilisateurs
   - Groupes
   - Ordinateurs
+
+![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/bf867b33-b9f0-4b0d-aa42-e57c740a94fc)
+
+![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
 
 #### Ajout d'utilisateurs et de groupes
 - Créer un utilisateur (nos utilisateurs) dans l’OU "Utilisateurs".
