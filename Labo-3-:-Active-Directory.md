@@ -1,1 +1,95 @@
-hello
+### Table des matières
+1. [Introduction](#introduction)
+2. [Prérequis](#prérequis)
+   - [Préparation de l'espace de stockage](#préparation-de-lespace-de-stockage)
+   - [Installation de Windows Server](#installation-de-windows-server)
+3. [Configuration du domaine](#configuration-du-domaine)
+4. [Gestion de l'Active Directory](#gestion-de-lactive-directory)
+   - [Création des Organizational Units (OU)](#création-des-organizational-units-ou)
+   - [Ajout d'utilisateurs et de groupes](#ajout-dutilisateurs-et-de-groupes)
+   - [Ajout du poste client au domaine](#ajout-du-poste-client-au-domaine)
+5. [Gestion des stratégies de domaine](#gestion-des-stratégies-de-domaine)
+   - [Configuration des GPO](#configuration-des-gpo)
+6. [Questions et Réponses](#questions-et-réponses)
+7. [Références](#références)
+
+---
+
+### Introduction
+Exploration du service Active Directory et mise en place d'une infrastructure réseau de base avec un contrôleur de domaine (Domain Controller) et un poste client.
+
+---
+
+### Prérequis
+
+#### Préparation de l'espace de stockage
+- Suppression et création d'un nouvel espace de stockage de type "Directory".
+- Activation du contenu ‘ISO image’ sur Datacenter.
+
+#### Installation de Windows Server
+1. Déployer deux machines virtuelles :
+   - Une pour le serveur (Domain Controller).
+   - Une pour le poste client.
+2. Configurer les réseaux et VLANs un routeur Linux.
+3. Installation de Windows Server 2022 :
+   - Assurez-vous de disposer des drivers virtio pour Windows.
+   - Liens vers les ressources nécessaires :
+     - [Virtio ISO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)
+     - [Windows Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
+
+---
+
+### Configuration du domaine
+1. Modifier le nom du serveur et configurer le fuseau horaire.
+2. Attribuer une adresse IP statique.
+3. Installer les rôles et fonctionnalités :
+   - Active Directory Domain Services
+   - DNS
+   - DHCP
+   - File sharing
+4. Promouvoir le serveur en tant que Domain Controller avec un domaine sous le TLD `formation.lab`.
+5. Vérifications :
+   - `dcdiag`
+   - `dcdiag /test:DNS`
+
+---
+
+### Gestion de l'Active Directory
+
+#### Création des Organizational Units (OU)
+- Créer trois OU :
+  - Utilisateurs
+  - Groupes
+  - Ordinateurs
+
+#### Ajout d'utilisateurs et de groupes
+- Créer un utilisateur (nos utilisateurs) dans l’OU "Utilisateurs".
+- Créer un groupe "Etudiants" dans l’OU "Groupes" et ajouter l’utilisateur.
+
+#### Ajout du poste client au domaine
+1. Configurer le serveur AD comme DNS pour le poste client.
+2. Joindre le domaine.
+3. Déplacer la machine dans l’OU "Ordinateurs".
+4. Vérifier l’accès utilisateur.
+
+---
+
+### Gestion des stratégies de domaine
+
+#### Configuration des GPO
+- Paramètres NTP.
+- Politique de complexité des mots de passe.
+- Autorisation RDP pour le groupe "Etudiants".
+
+---
+
+### Questions et Réponses
+1. **FSMO :** Définition et explications.
+2. **GPO :** Description et utilité.
+3. **Groupes :** Différences entre Security Group et Distribution Group, et les scopes possibles.
+
+---
+
+### Références
+- [Documentation Active Directory de M. Batugowski](#)
+- [Tutoriel VLAN et sous-réseaux](#)
