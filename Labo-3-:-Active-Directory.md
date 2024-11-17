@@ -48,6 +48,9 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 ### Configuration du domaine
 1. Modifier le nom du serveur et configurer le fuseau horaire.
 2. Attribuer une adresse IP statique.
+
+![Capture d'écran 2024-11-15 215838](https://github.com/user-attachments/assets/083a4323-a9b4-4fbe-b9d8-d14e0051ba5b)
+
 3. Installer les rôles et fonctionnalités :
    - Active Directory Domain Services
    - DNS
