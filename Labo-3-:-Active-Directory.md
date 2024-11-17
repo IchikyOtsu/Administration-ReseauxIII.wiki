@@ -31,11 +31,23 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
    - Une pour le serveur (Domain Controller).
    - Une pour le poste client.
 
+![Capture d'écran 2024-11-15 191449](https://github.com/user-attachments/assets/d1ac1739-474c-42cf-93ae-b379d41e051d)
+
 ![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/a56b71c0-77d2-4da9-9c72-632b0bf178e7)
+
+![Capture d'écran 2024-11-15 194219](https://github.com/user-attachments/assets/fae5dec8-2961-4e51-bfa4-d103ef1a6024)
+
+![Capture d'écran 2024-11-15 204504](https://github.com/user-attachments/assets/ee685f40-224d-435c-8fbf-5b90256c4ee8)
+
+![Capture d'écran 2024-11-15 204725](https://github.com/user-attachments/assets/af112376-8c82-4801-92c9-a6bec96d002a)
+
+![Capture d'écran 2024-11-15 205523](https://github.com/user-attachments/assets/04b02045-030c-4fb0-9444-0935c0d622c8)
+
+![Capture d'écran 2024-11-15 210042](https://github.com/user-attachments/assets/fa0a7147-8678-4838-bcf8-b12b8011f2be)
 
 ![Capture d'écran 2024-11-17 155237](https://github.com/user-attachments/assets/f5d40ce0-4138-4776-9761-17b3210b5965)
 
-![Capture d'écran 2024-11-17 155245](https://github.com/user-attachments/assets/cdb9b9b0-459b-432e-b2eb-69ac6b917b8e)
+![Capture d'écran 2024-11-15 211602 (1)](https://github.com/user-attachments/assets/0fb43845-c98b-44d3-9d86-fa59e487f87d)
 
 2. Configurer les réseaux et VLANs un routeur Linux.
 3. Installation de Windows Server 2022 :
