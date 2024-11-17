@@ -40,7 +40,8 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
      - [Virtio ISO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)
      - [Windows Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
 
-![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/01c7985c-cd2e-4b9e-8800-fcd3c8ebb18a)
+![Capture d'écran 2024-11-15 214500](https://github.com/user-attachments/assets/5601b689-44d5-4d64-9d34-9ef06b2e1658)
+
 
 ---
 
