@@ -96,7 +96,7 @@ Les disques utilisés pour le pool ZFS doivent être nettoyés avant de pouvoir 
    ![wipe](https://github.com/user-attachments/assets/eb297798-d4bd-485a-b528-58a0c737789d)  
    ![wipe2](https://github.com/user-attachments/assets/c945c55f-8d7d-4f2b-aabe-7e6cf66833e0)
 
-Note : Les disques affichés peuvent varier. Par exemple, le disque `/dev/vdb1` apparaît ici comme étant occupé par une configuration actuelle, mais dans votre cas, il devrait être marqué comme **ZFS**.
+Note : Le disque `/dev/vdb1` apparaît ici comme étant occupé par une configuration actuelle, mais dans votre cas, il devrait être marqué comme **ZFS**. Le screen prend une configuration future.
 
 
 ## Étape 4 : Création d’un nouvel espace de stockage
