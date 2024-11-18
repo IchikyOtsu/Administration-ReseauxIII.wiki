@@ -632,20 +632,48 @@ In Progress
 
 
 
-### Questions et Réponses
-1. **FSMO :** Définition et explications.
-2. **GPO :** Description et utilité.
-3. **Groupes :** Différences entre Security Group et Distribution Group, et les scopes possibles.
+# Questions théoriques
+1. **Que signifie l'acronyme "FSMO" dans le cadre de ce cours ? Expliquez brièvement le concept associé.**
+
+L'acronyme "FSMO" signifie "Flexible Single Master Operation" (Opérations à Maître Unique Flexible). Dans un environnement Active Directory, bien que la plupart des opérations soient répliquées entre plusieurs contrôleurs de domaine, certaines tâches critiques nécessitent un contrôle unique pour éviter les conflits. Ces tâches sont attribuées à des rôles FSMO spécifiques, chacun étant détenu par un seul contrôleur de domaine à la fois. Il existe cinq rôles FSMO :
+
+- **Maître de schéma** : responsable des modifications du schéma Active Directory.
+- **Maître d'attribution des noms de domaine** : gère l'ajout ou la suppression de domaines dans la forêt.
+- **Maître RID (Relative Identifier)** : attribue des pools de RID aux contrôleurs de domaine pour la création d'objets.
+- **Émulateur PDC (Primary Domain Controller)** : assure la compatibilité avec les anciens systèmes et gère les réinitialisations de mots de passe.
+- **Maître d'infrastructure** : maintient les références aux objets d'autres domaines.
+
+Ces rôles garantissent le bon fonctionnement et la cohérence de l'Active Directory. 
+
+2. **Qu'est-ce qu'une GPO ? À quoi ça sert ?**
+
+Une **GPO** (Group Policy Object) est un ensemble de règles définies dans Active Directory pour gérer et configurer de manière centralisée les paramètres des systèmes et des utilisateurs au sein d'un domaine. Les GPO permettent aux administrateurs de contrôler divers aspects, tels que les configurations système, les paramètres de sécurité, l'installation de logiciels et les scripts de démarrage ou d'arrêt. En appliquant des GPO, il est possible d'assurer une uniformité des configurations et de renforcer la sécurité sur l'ensemble des machines et des comptes utilisateurs du domaine. 
+
+3. **Dans les groupes d'utilisateurs, quelle est la différence entre un Security Group et un Distribution Group ? Quels sont les scopes possibles d'un Security Group et à quoi correspond chaque scope ?**
+
+- **Security Group** : utilisé pour attribuer des permissions et des droits d'accès aux ressources du réseau. Les membres d'un Security Group peuvent se voir accorder ou refuser l'accès à des ressources spécifiques, telles que des fichiers, des dossiers ou des imprimantes.
+
+- **Distribution Group** : utilisé principalement pour la distribution d'e-mails. Il sert à envoyer des messages à un ensemble d'utilisateurs, mais ne peut pas être utilisé pour attribuer des permissions sur des ressources.
+
+Les scopes (portées) possibles d'un Security Group sont :
+
+- **Global** : peut contenir des utilisateurs, des groupes et des ordinateurs du même domaine et être utilisé pour accorder des permissions dans n'importe quel domaine de la forêt.
+
+- **Domain Local** : peut contenir des utilisateurs, des groupes et des ordinateurs de n'importe quel domaine, mais ne peut accorder des permissions que sur des ressources du domaine où le groupe est créé.
+
+- **Universal** : peut contenir des utilisateurs, des groupes et des ordinateurs de n'importe quel domaine de la forêt et accorder des permissions sur des ressources dans n'importe quel domaine.
+
+Le choix du scope dépend de la structure de l'organisation et des besoins en matière de gestion des permissions et des ressources. 
 
 # Problèmes
 
 Cette section regroupe tous les problèmes rencontrés au cours de la réalisation de ce TP, ainsi que les solutions apportées.
 
-## Affichage SPICE
+### Affichage SPICE
 
 Dans ce laboratoire, il est nécessaire d’utiliser **SPICE Display** pour déverrouiller Windows avec la combinaison **CTRL+ALT+DEL**. Cependant, un problème récurrent survient rapidement : la souris est extrêmement décalée par rapport à l’affichage de Windows, rendant son utilisation très pénible. Parfois, il semble même que les curseurs "s’évitent".
 
-### Solution
+#### Solution
 
 1. Accédez à **VM > Options** et modifiez l’option **Use tablet for pointer** :
    - Désactivez puis réactivez cette option.
@@ -656,16 +684,16 @@ Dans ce laboratoire, il est nécessaire d’utiliser **SPICE Display** pour dév
    ![resize](https://github.com/user-attachments/assets/21d0dad9-10f9-4d32-ba95-c2c47ad6331b)
 
 
-## Drivers Virtio
+### Drivers Virtio
 
 Lors de notre première connexion à **Windows Server**, nous avons rencontré une erreur critique :
 
 ![virtierr](https://github.com/user-attachments/assets/731a4a21-4f11-43dc-8d7d-e9816a812cf0)
 
-### Problème
+#### Problème
 Aucune interface Ethernet n’était disponible, empêchant toute connectivité réseau.
 
-### Solution
+#### Solution
 - Le problème était dû à l’absence des **drivers Virtio** nécessaires pour reconnaître le matériel virtuel.
 - Une fois les **Drivers Virtio** installés via l’ISO fourni, l’interface Ethernet est apparue et le problème a été résolu.
 
