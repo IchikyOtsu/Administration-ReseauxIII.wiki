@@ -189,6 +189,14 @@ Notre VM1-Server est encore sous Linux. Nous allons utiliser le bootloader déj�
 ![BootOr](https://github.com/user-attachments/assets/61729e3d-87e5-4188-a36d-f714d9149ed4)
 
 ## Installation de windows server 2022
+Nous pouvons maintenant démarrer la VM, en fonction de plusieurs configuration la VM pourrait réagir de fassons différente : 
+Il est possible qu'elle vous propose directement un choix de boot, dans ce cas si vous avez bien mis windows en premier choisissez un. 
+Si la VM ne vous propose rien dès que le logo Proxmox apparait appuyez sur F12. 
+
+Dans les deux cas une page comme celle là apparaitra après un chargement, c'est bon signe : 
+![loading](https://github.com/user-attachments/assets/4c6b20f0-eaff-4f0c-9ce1-71bee2708ace)
+![image](https://github.com/user-attachments/assets/643be22b-7826-4d0f-a798-75e4d5e82e7e)
+
 
 
 
@@ -327,8 +335,8 @@ Notre VM1-Server est encore sous Linux. Nous allons utiliser le bootloader déj�
 2. [Tutoriel VLAN et sous-réseaux](#)
 3. [Labo 3 - AD](https://moodle.ephec.be/pluginfile.php/801939/mod_resource/content/0/Labo3-Active%20Directory.pdf)
 
-### Problèmes
-
+# Problèmes
+## Affichage SPICE
 ![Capture d'écran 2024-11-15 213507](https://github.com/user-attachments/assets/731a4a21-4f11-43dc-8d7d-e9816a812cf0)
 
 ![Capture d'écran 2024-11-17 152319](https://github.com/user-attachments/assets/21d0dad9-10f9-4d32-ba95-c2c47ad6331b)
