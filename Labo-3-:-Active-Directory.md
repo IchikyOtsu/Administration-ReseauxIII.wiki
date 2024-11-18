@@ -188,42 +188,56 @@ Notre VM1-Server est encore sous Linux. Nous allons utiliser le bootloader déj�
 
 ![BootOr](https://github.com/user-attachments/assets/61729e3d-87e5-4188-a36d-f714d9149ed4)
 
-## Installation de windows server 2022
-Nous pouvons maintenant démarrer la VM, en fonction de plusieurs configuration la VM pourrait réagir de fassons différente : 
-Il est possible qu'elle vous propose directement un choix de boot, dans ce cas si vous avez bien mis windows en premier choisissez un. 
-Si la VM ne vous propose rien dès que le logo Proxmox apparait appuyez sur F12. 
+## Installation de l'OS Windows Server 2022
 
-Dans les deux cas une page comme celle là apparaitra après un chargement, c'est bon signe : 
+Nous pouvons maintenant démarrer la VM. Selon la configuration, la VM peut réagir différemment :
+
+1. **Choix de boot** :
+   - Si la VM propose directement un choix de boot et que l’ISO de Windows est en premier, choisissez-le.
+
+2. **Aucun choix de boot** :
+   - Si rien n’est proposé, appuyez sur **F12** dès l’apparition du logo Proxmox pour accéder au menu de démarrage.
+
+Dans les deux cas, après un chargement, une page similaire à celle-ci apparaîtra. Cela indique que le processus est en bonne voie :
+
 ![loading](https://github.com/user-attachments/assets/4c6b20f0-eaff-4f0c-9ce1-71bee2708ace)
 ![image](https://github.com/user-attachments/assets/643be22b-7826-4d0f-a798-75e4d5e82e7e)
 
+### Problème de décalage de souris avec SPICE
+Vous pouvez rencontrer un décalage entre votre souris et celle de Windows à cause de SPICE. Consultez cette section pour résoudre ce problème : [Troubleshooting SPICE](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory#affichage-spice).
+
+### Installation pas à pas
+1. **Démarrage de l’installation** :
+   - Cliquez sur "Installer maintenant" et sélectionnez la version **Standard avec interface Desktop**.
+   - Captures d'écran :
+     ![Install](https://github.com/user-attachments/assets/54351dbc-50a2-44a3-88e8-e1029566855e)
+     ![Desktop](https://github.com/user-attachments/assets/a28a1566-548d-4a78-910e-62c6006d99b8)
+
+2. **Conditions d’utilisation** :
+   - Lisez les conditions d’utilisation (évidemment) et acceptez-les.
+   - Choisissez ensuite l’option **Custom Install** pour une installation personnalisée.
+   - Captures d'écran :
+     ![accept](https://github.com/user-attachments/assets/7babee83-0bc7-49d4-b9c4-02f039442803)
+     ![Custom](https://github.com/user-attachments/assets/25ccdafc-dbf4-4465-bebe-1f0c0c8ed0e2)
+
+3. **Chargement des drivers virtio** :
+   - Comme nous utilisons du matériel virtuel non reconnu par Windows, cliquez sur **Load Driver**.
+   - Cliquez sur **OK**, puis sélectionnez la version **2k22** des drivers virtio.
+   - Captures d'écran :
+     ![driverload](https://github.com/user-attachments/assets/3c1f272a-48fd-4975-ba80-477be711b121)
+     ![2k22](https://github.com/user-attachments/assets/397c376e-58f8-4d87-961f-9316558486e8)
+
+4. **Sélection de la partition** :
+   - Choisissez la partition la plus grande (40 Go) pour l’installation.
+   - Lancez l’installation.
+   - Captures d'écran :
+     ![Dri](https://github.com/user-attachments/assets/f5d40ce0-4138-4776-9761-17b3210b5965)
+     ![Install](https://github.com/user-attachments/assets/0fb43845-c98b-44d3-9d86-fa59e487f87d)
 
 
 
-![Capture d'écran 2024-11-15 191449](https://github.com/user-attachments/assets/d1ac1739-474c-42cf-93ae-b379d41e051d)
 
-![Capture d'écran 2024-11-15 192734](https://github.com/user-attachments/assets/a56b71c0-77d2-4da9-9c72-632b0bf178e7)
 
-![Capture d'écran 2024-11-15 194219](https://github.com/user-attachments/assets/fae5dec8-2961-4e51-bfa4-d103ef1a6024)
-
-![Capture d'écran 2024-11-15 204504](https://github.com/user-attachments/assets/ee685f40-224d-435c-8fbf-5b90256c4ee8)
-
-![Capture d'écran 2024-11-15 204725](https://github.com/user-attachments/assets/af112376-8c82-4801-92c9-a6bec96d002a)
-
-![Capture d'écran 2024-11-15 205523](https://github.com/user-attachments/assets/04b02045-030c-4fb0-9444-0935c0d622c8)
-
-![Capture d'écran 2024-11-15 210042](https://github.com/user-attachments/assets/fa0a7147-8678-4838-bcf8-b12b8011f2be)
-
-![Capture d'écran 2024-11-17 155237](https://github.com/user-attachments/assets/f5d40ce0-4138-4776-9761-17b3210b5965)
-
-![Capture d'écran 2024-11-15 211602 (1)](https://github.com/user-attachments/assets/0fb43845-c98b-44d3-9d86-fa59e487f87d)
-
-2. Configurer les réseaux et VLANs un routeur Linux.
-3. Installation de Windows Server 2022 :
-   - Assurez-vous de disposer des drivers virtio pour Windows.
-   - Liens vers les ressources nécessaires :
-     - [Virtio ISO](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)
-     - [Windows Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
 
 ![Capture d'écran 2024-11-17 154151](https://github.com/user-attachments/assets/34302f64-4c85-417c-b21f-eeeeb7e8b9bc)
 
@@ -239,7 +253,7 @@ Dans les deux cas une page comme celle là apparaitra après un chargement, c'es
 
 ![Capture d'écran 2024-11-15 214515](https://github.com/user-attachments/assets/8eaadb39-4401-4b8a-a049-10bd5a4d9a9d)
 
----
+
 
 ### Configuration du domaine
 1. Modifier le nom du serveur et configurer le fuseau horaire.
