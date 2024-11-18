@@ -45,7 +45,7 @@ Ces modifications nous permettront de déployer un environnement Active Director
 
 Avant de débuter la configuration de l'Active Directory, il est essentiel de préparer notre environnement de stockage. Dans ce laboratoire, nous aurons besoin de libérer de l'espace pour télécharger et stocker des fichiers ISO volumineux. Ce processus s’appuie sur les étapes précédentes décrites dans les laboratoires antérieurs.
 
-## Contexte : Libération de l'espace ZFS
+## Libération de l'espace ZFS
 
 Lors du [laboratoire 2 : Clustering et SAN](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation), nous avons migré les disques de nos machines virtuelles (VMs) vers un espace de stockage partagé entre deux hyperviseurs. Avant cette migration, les disques étaient stockés sur un espace de type **ZFS** constitué de deux disques. Ces disques ne sont désormais plus utilisés pour le stockage actif et peuvent être libérés.
 
@@ -54,7 +54,7 @@ Cependant, avant de supprimer le stockage ZFS, assurez-vous que toutes les VMs o
 Pendant la migration (comme montré dans les tutoriels précédents), il sera demandé de sélectionner l’espace de stockage cible. Veillez à choisir l’espace partagé entre les deux hyperviseurs.
 
 
-## Étape 1 : Suppression des références au stockage ZFS
+### Étape 1 : Suppression des références au stockage ZFS
 
 1. Rendez-vous dans **Datacenter > Storage**.
 2. Identifiez le stockage ZFS à supprimer (nommé ici "VMs").
@@ -62,16 +62,16 @@ Pendant la migration (comme montré dans les tutoriels précédents), il sera de
    ![SuppZFS](https://github.com/user-attachments/assets/4bdf4c4b-0947-4d72-8765-1af40610b044)
 
 
-## Étape 2 : Suppression du pool ZFS
+### Étape 2 : Suppression du pool ZFS
 
-### Via l'interface graphique (GUI) :
+#### Via l'interface graphique (GUI) :
 
 1. Ouvrez l'interface de gestion de l’hyperviseur principal (**hyp-111**).
 2. Naviguez vers **Disks > ZFS**.
 3. Sélectionnez le pool ZFS et cliquez sur « Supprimer ».  
    ![SuppPoolGUI](https://github.com/user-attachments/assets/ecfa0ef7-693e-4da6-af0b-aade6155f05d)
 
-### Via la ligne de commande (CLI) :
+#### Via la ligne de commande (CLI) :
 
 1. Accédez au **Shell** de l’hyperviseur.
 2. Listez les pools ZFS existants avec la commande :  
@@ -86,12 +86,12 @@ Pendant la migration (comme montré dans les tutoriels précédents), il sera de
    ![zpooldes](https://github.com/user-attachments/assets/d8b9cf41-f642-4c57-992d-8bfa8649aba2)
 
 
-## Étape 3 : Nettoyage des disques utilisés pour ZFS
+### Étape 3 : Nettoyage des disques utilisés pour ZFS
 
 Les disques utilisés pour le pool ZFS doivent être nettoyés avant de pouvoir être réutilisés.
 
 1. Accédez à **Disks** dans l'interface de l’hyperviseur.
-2. Identifiez les disques marqués comme **ZFS in use**.
+2. Identifiez les disques marqués comme **ZFS** dans la colonne Usage.
 3. Effectuez un « Wipe » (nettoyage) sur chacun de ces disques pour les réinitialiser.  
    ![wipe](https://github.com/user-attachments/assets/eb297798-d4bd-485a-b528-58a0c737789d)  
    ![wipe2](https://github.com/user-attachments/assets/c945c55f-8d7d-4f2b-aabe-7e6cf66833e0)
@@ -99,7 +99,7 @@ Les disques utilisés pour le pool ZFS doivent être nettoyés avant de pouvoir 
 Note : Le disque `/dev/vdb1` apparaît ici comme étant occupé par une configuration actuelle, mais dans votre cas, il devrait être marqué comme **ZFS**. Le screen prend une configuration future.
 
 
-## Étape 4 : Création d’un nouvel espace de stockage
+### Étape 4 : Création d’un nouvel espace de stockage
 
 Une fois les disques nettoyés, vous pouvez en utiliser un pour créer un nouvel espace de stockage destiné à l'Active Directory.
 
@@ -114,13 +114,41 @@ Une fois les disques nettoyés, vous pouvez en utiliser un pour créer un nouvel
    - Si ce n’est pas le cas, ajoutez manuellement un stockage de type **Directory** en spécifiant le chemin du répertoire créé (ex. : `/mnt/pve/AD`).  
      ![StorAD](https://github.com/user-attachments/assets/6e1c2cf7-b58d-4056-a63c-0c1b18cb891c)
 
-En suivant ces étapes, vous aurez libéré de l’espace sur vos disques et mis en place un environnement de stockage adapté pour héberger les ISOs et autres données nécessaires pour la configuration de l'Active Directory.
+## Télécharger les ISO Windows
 
+Pour préparer l'installation des machines Windows nécessaires à ce laboratoire, nous devons télécharger deux fichiers ISO :
 
-## Installation de Windows Server
-1. Déployer deux machines virtuelles :
-   - Une pour le serveur (Domain Controller).
-   - Une pour le poste client.
+1. L'image ISO de **Windows Server 2022**.
+2. Les drivers **virtio**, indispensables pour le matériel virtuel.
+
+### Étape 1 : Télécharger l'ISO de Windows Server 2022
+
+1. Accédez à l'onglet **Folder View** de votre interface Proxmox.
+2. Allez dans **Storage > AD > ISO Images** (ou tout autre espace de stockage que vous avez configuré pour les ISOs).
+3. Cliquez sur **Download from URL**.
+4. Collez le lien suivant dans le champ prévu :  
+   [Télécharger l'ISO Windows Server](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US).
+5. Cliquez sur **Query URL**, puis sur **Download** pour lancer le téléchargement.  
+   Cela ajoutera l'ISO de Windows Server 2022 à votre espace de stockage.  
+   ![ISO](https://github.com/user-attachments/assets/8943ac3d-c2de-4bc1-9628-ce176b63eaf3)
+
+### Étape 2 : Télécharger les drivers virtio
+
+Puisque nous utilisons un matériel virtuel basé sur **virtio** (recommandé pour une meilleure performance et compatibilité), Windows aura besoin des drivers spécifiques pour reconnaître ce matériel.
+
+1. Toujours dans **Storage > AD > ISO Images**, cliquez à nouveau sur **Download from URL**.
+2. Collez le lien suivant dans le champ :  
+   `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso`
+3. Cliquez sur **Query URL**, puis sur **Download** pour télécharger les drivers virtio.  
+   `https://github.com/user-attachments/assets/f5f21c85-78d7-4a2d-bc3a-1719974c9a01`
+
+### Notes importantes
+
+- **Windows Server ISO** : Ce fichier contient le système d'exploitation que nous utiliserons pour configurer **VM1-Server**.
+- **Drivers virtio ISO** : Vous devrez insérer cet ISO lors de l'installation de Windows pour fournir les drivers nécessaires à la reconnaissance du matériel virtuel (disques, cartes réseau, etc.).
+
+# Installation de notre Domain Controler Windows Server 2022 
+
 
 ![Capture d'écran 2024-11-15 191449](https://github.com/user-attachments/assets/d1ac1739-474c-42cf-93ae-b379d41e051d)
 
