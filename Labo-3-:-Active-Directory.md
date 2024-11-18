@@ -358,29 +358,58 @@ Nous nous sommes basés sur le tutoriel suivant : [How to Install Active Directo
 
 ## Configuration du serveur DHCP
 
-Restons sur le Server manager et dans tools sélectionner DHCP, cela ouvre l'interface DHCP.
+Restons dans le **Server Manager**, puis dans **Tools**, sélectionnez **DHCP**. Cela ouvre l'interface de gestion du serveur DHCP.
 
 ![dhcptool](https://github.com/user-attachments/assets/fd200bdc-a90f-46ab-a14d-4391421abbbe)
 
-Cliquez sur le serveur DHCP puis sur ipv4 clic droit puis new Scope. 
+1. **Créer une plage (scope)** :
+   - Cliquez sur le serveur DHCP, puis sur **IPv4**.
+   - Faites un clic droit et sélectionnez **New Scope**.
 
 ![newscope](https://github.com/user-attachments/assets/660f3182-e631-4094-a75c-d3600d6442a0)
 
-dans le scope i lvous sera demandé d'entrer un nom une description. Par exemple VLAN 111. 
+1. **Créer une plage (scope)** :
+   - Cliquez sur le serveur DHCP, puis sur **IPv4**.
+   - Faites un clic droit et sélectionnez **New Scope**.
 
 ![name](https://github.com/user-attachments/assets/ca68fbf1-c387-4734-aee8-354424c4f624)
 
-Puis une range d'ip : 
+3. **Configurer la plage d’IP** :
+   - Spécifiez la plage d’adresses IP que le serveur DHCP attribuera dans le VLAN concerné.
+   - Par exemple, pour le **VLAN 111** : plage d’IP de **10.11.1.50** à **10.11.1.100**.
 
 ![range](https://github.com/user-attachments/assets/b1e65bc2-4e75-4d0a-b43f-1bd76174c2ec)
 
-On ignore l'étape des ip excluse et on choisit une lease duration : 
+4. **Ignorer l’étape des adresses IP exclues** :
+   - Passez cette étape si aucune adresse IP ne doit être exclue.
+
+5. **Configurer la durée de bail (lease duration)** :
+   - Par défaut, choisissez une durée raisonnable. 
+   - Par exemple : 12 heures 
 
 ![lease](https://github.com/user-attachments/assets/e2acba99-8334-46b7-9f4f-0ed65e8a6dfb)
 
-On choisit oui et on configure la défault gateway : 
-![image](https://github.com/user-attachments/assets/80ac27be-8966-44c0-a242-ef1fcd73e5d7)
+6. **Configurer la passerelle par défaut (default gateway)** :
+   - Sélectionnez **Yes** pour configurer immédiatement la passerelle par défaut.
+   - Par exemple : **10.11.1.1** pour le VLAN 111.
 
+![yes](https://github.com/user-attachments/assets/80ac27be-8966-44c0-a242-ef1fcd73e5d7)
+![dfh](https://github.com/user-attachments/assets/eb76a817-627e-4104-b00e-0a1a1dbfafef)
+
+7. **Configurer les paramètres DNS** :
+   - Entrez les informations DNS. Par exemple, l’adresse IP de votre serveur Domain Controller, qui joue également le rôle de serveur DNS.
+   - Ignorez l’étape concernant le serveur WINS.
+
+![dns](https://github.com/user-attachments/assets/0f549d4e-4d7a-49ba-bec9-4900d24d880f)
+
+8. **Activer le scope** :
+   - Une fois la configuration terminée, activez le scope pour qu’il soit fonctionnel.
+
+### Configuration de plusieurs scopes
+
+Notre VM se trouve dans le **VLAN 111** et le client dans le **VLAN 112**. Pour couvrir les deux réseaux, nous avons créé deux scopes :
+- **Scope pour VLAN 111** : Plage d’adresses de **10.11.1.50** à **10.11.1.100**.
+- **Scope pour VLAN 112** : Plage d’adresses de **10.11.2.50** à **10.11.2.100**.
 
 
 
