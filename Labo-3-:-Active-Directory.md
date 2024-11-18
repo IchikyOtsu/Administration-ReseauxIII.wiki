@@ -107,6 +107,7 @@ Une fois les disques nettoyés, vous pouvez en utiliser un pour créer un nouvel
    - Accédez à **Disks > Directory** dans l’interface de l’hyperviseur.
    - Créez un nouveau répertoire que vous nommez, par exemple, **AD**.  
      ![AD](https://github.com/user-attachments/assets/046c478d-f811-4107-8211-fefa2cc9d40e)
+     ![AD](https://github.com/user-attachments/assets/c52bfa92-507e-412c-b345-4e82bb016d13)
 
 2. **Ajouter une référence dans Datacenter :**
    - La création du répertoire génère automatiquement une référence dans **Datacenter > Storage**.
