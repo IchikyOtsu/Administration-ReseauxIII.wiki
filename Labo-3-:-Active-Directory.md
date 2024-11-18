@@ -572,6 +572,114 @@ Nous allons créer trois OU pour organiser nos objets Active Directory :
 
 4. Appliquez les modifications pour finaliser l’ajout.
 
+### Configuration des GPO et Paramètres Spécifiques
+
+
+#### Configurer les paramètres NTP (Serveur de temps)
+
+##### Étapes :
+
+1. **Ouvrir la console de gestion des GPO** :
+   - Sur le serveur, ouvrez la console **Gestion des stratégies de groupe** (Group Policy Management Console - GPMC) en tapant `gpmc.msc` dans **Exécuter** (Win + R).
+
+2. **Créer ou modifier une GPO** :
+   - Créez une nouvelle GPO (ex. : "Paramètres_NTP") ou modifiez une GPO existante.
+
+3. **Configurer les paramètres NTP** :
+   - Naviguez dans :
+     ```
+     Configuration de l'ordinateur > Modèles d'administration > Système > Services de temps Windows > Fournisseur de temps Windows
+     ```
+   - Activez et configurez la stratégie **Configurer un client NTP Windows** :
+     - **Mode NTP** : Activez cette stratégie.
+     - **Serveur NTP** : Spécifiez un serveur NTP, par exemple `time.windows.com` ou votre serveur local.
+   - Activez également la stratégie **Configurer les paramètres du service de temps Windows** :
+     - Configurez une synchronisation automatique avec le serveur NTP.
+
+4. **Appliquer la GPO** :
+   - Associez cette GPO au domaine ou à l’unité organisationnelle (OU) appropriée.
+
+#### Mettre en place une politique de complexité de mots de passe
+
+##### Étapes :
+
+1. **Configurer la politique de mot de passe** :
+   - Créez une nouvelle GPO (ex. : "Politique_Mot_de_passe") ou modifiez une GPO existante.
+   - Naviguez dans :
+     ```
+     Configuration de l'ordinateur > Paramètres Windows > Paramètres de sécurité > Stratégies de compte > Stratégie de mot de passe
+     ```
+
+2. **Modifier les paramètres** :
+   - **Exiger des mots de passe complexes** : Activez cette option.
+   - **Longueur minimale du mot de passe** : Configurez une longueur minimale de 8 caractères.
+   - **Mémorisation des mots de passe** : Activez cette option pour empêcher la réutilisation des 5 derniers mots de passe.
+
+3. **Appliquer la GPO** :
+   - Associez cette GPO à l’unité organisationnelle (OU) cible ou au domaine.
+
+
+#### Autoriser la connexion RDP pour le groupe "Étudiants"
+
+##### Étapes :
+
+1. **Ajouter le groupe "Étudiants" à l’accès Bureau à distance** :
+   - Assurez-vous que le groupe **Étudiants** existe dans Active Directory.
+   - Si le serveur n’est pas un contrôleur de domaine :
+     - Ouvrez `lusrmgr.msc` (Gestion des utilisateurs locaux et groupes).
+     - Ajoutez le groupe "Étudiants" au groupe local **Utilisateurs du Bureau à Distance**.
+   - Si le serveur est un contrôleur de domaine :
+     - Utilisez une GPO pour configurer l’autorisation RDP.
+
+2. **Configurer via une GPO** :
+   - Créez une nouvelle GPO (ex. : "Autorisation_RDP") ou modifiez une GPO existante.
+   - Naviguez dans :
+     ```
+     Configuration de l'ordinateur > Paramètres Windows > Paramètres de sécurité > Stratégies locales > Attribution des droits utilisateur
+     ```
+   - Modifiez la stratégie **Autoriser l'ouverture d'une session via les services Bureau à Distance** :
+     - Ajoutez le groupe "Étudiants".
+
+3. **Configurer les paramètres de pare-feu** :
+   - Toujours dans la GPO, allez dans :
+     ```
+     Configuration de l'ordinateur > Paramètres Windows > Paramètres de sécurité > Pare-feu Windows > Paramètres avancés > Règles entrantes
+     ```
+   - Activez ou créez une règle pour **Bureau à distance (TCP-In)** afin de permettre les connexions RDP.
+
+4. **Appliquer la GPO** :
+   - Associez cette GPO à l’OU contenant les ordinateurs concernés.
+
+
+#### Associer une GPO à une OU
+
+##### Étapes :
+
+1. **Ouvrir la console de gestion des GPO** :
+   - Connectez-vous au serveur avec un compte administrateur.
+   - Lancez la console GPMC en tapant `gpmc.msc` dans **Exécuter** (Win + R).
+
+2. **Naviguer vers l’OU cible** :
+   - Développez l’arborescence :
+     ```
+     Forêt > Domaines > formation.lab > OU étudiant
+     ```
+   - Sélectionnez l’OU à laquelle vous souhaitez associer une GPO.
+
+3. **Lier une GPO existante** :
+   - Faites un clic droit sur l’OU cible.
+   - Sélectionnez **Lier un objet de stratégie de groupe existant**.
+   - Choisissez la GPO que vous souhaitez appliquer.
+
+4. **Appliquer immédiatement** :
+   - Exécutez `gpupdate /force` pour forcer l'application immédiate.
+
+#### Résultats attendus
+
+- **Synchronisation NTP** : Les ordinateurs du domaine se synchronisent automatiquement avec le serveur NTP.
+- **Politique de mot de passe conforme** : Les mots de passe des utilisateurs répondent aux exigences de sécurité définies.
+- **Accès RDP configuré** : Le groupe "Étudiants" peut se connecter via Bureau à Distance, et les connexions sont autorisées par le pare-feu.
+
 
 ## Configuration de la machine routeur Linux (VM0)
 
@@ -624,12 +732,6 @@ L’installation et la configuration matérielle de la machine cliente sont simi
      ![pingoogle](https://github.com/user-attachments/assets/23009692-7a93-4106-8159-9ae38f1cea69)
 
      ![ytb](https://github.com/user-attachments/assets/d2722eec-5605-4dc8-96f2-062136b5f094)
-
-
---- 
---- 
-In Progress
-
 
 
 # Questions théoriques
