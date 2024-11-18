@@ -210,28 +210,36 @@ Vous pouvez rencontrer un décalage entre votre souris et celle de Windows à ca
 1. **Démarrage de l’installation** :
    - Cliquez sur "Installer maintenant" et sélectionnez la version **Standard avec interface Desktop**.
    - Captures d'écran :
+
      ![Install](https://github.com/user-attachments/assets/54351dbc-50a2-44a3-88e8-e1029566855e)
+
      ![Desktop](https://github.com/user-attachments/assets/a28a1566-548d-4a78-910e-62c6006d99b8)
 
 2. **Conditions d’utilisation** :
    - Lisez les conditions d’utilisation (évidemment) et acceptez-les.
    - Choisissez ensuite l’option **Custom Install** pour une installation personnalisée.
    - Captures d'écran :
+
      ![accept](https://github.com/user-attachments/assets/7babee83-0bc7-49d4-b9c4-02f039442803)
+
      ![Custom](https://github.com/user-attachments/assets/25ccdafc-dbf4-4465-bebe-1f0c0c8ed0e2)
 
 3. **Chargement des drivers virtio** :
    - Comme nous utilisons du matériel virtuel non reconnu par Windows, cliquez sur **Load Driver**.
    - Cliquez sur **OK**, puis sélectionnez la version **2k22** des drivers virtio.
    - Captures d'écran :
+
      ![driverload](https://github.com/user-attachments/assets/3c1f272a-48fd-4975-ba80-477be711b121)
+
      ![2k22](https://github.com/user-attachments/assets/397c376e-58f8-4d87-961f-9316558486e8)
 
 4. **Sélection de la partition** :
    - Choisissez la partition la plus grande (40 Go) pour l’installation.
    - Lancez l’installation.
    - Captures d'écran :
+
      ![Dri](https://github.com/user-attachments/assets/f5d40ce0-4138-4776-9761-17b3210b5965)
+
      ![Install](https://github.com/user-attachments/assets/0fb43845-c98b-44d3-9d86-fa59e487f87d)
 
 
