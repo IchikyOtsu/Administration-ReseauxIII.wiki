@@ -1,7 +1,7 @@
 # Groupe 11 
-Delcroix Brice
-Istas Loan
-Delcorte Maxime
+* Delcroix Brice
+* Istas Loan
+* Delcorte Maxime
 
 # Table des matières
 1. [Introduction](#introduction)
