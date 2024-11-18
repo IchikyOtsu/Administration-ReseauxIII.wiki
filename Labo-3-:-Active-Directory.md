@@ -41,10 +41,6 @@ La machine **VM0** conservera son rôle de routeur, permettant aux deux VLANs de
 
 Ces modifications nous permettront de déployer un environnement Active Directory fonctionnel tout en respectant la segmentation réseau existante, avec une configuration assurant la communication et l'interopérabilité entre les machines.
 
-Voici une version révisée et enrichie du point "Prérequis" pour le wiki :
-
----
-
 # Prérequis
 
 Dans ce laboratoire, nous allons manipuler des ISO relativement volumineux. Il est donc essentiel de libérer de l’espace de stockage inutilisé pour éviter tout problème de capacité.
