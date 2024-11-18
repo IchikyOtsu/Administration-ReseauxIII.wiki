@@ -242,35 +242,142 @@ Vous pouvez rencontrer un décalage entre votre souris et celle de Windows à ca
 
      ![Install](https://github.com/user-attachments/assets/0fb43845-c98b-44d3-9d86-fa59e487f87d)
 
+Vous devrez ensuite choisir un mot de passe administrateur puis Windows redémarrera plusieurs fois avant de vous laisser l'accès. 
 
 
 
 
 
-![Capture d'écran 2024-11-17 154151](https://github.com/user-attachments/assets/34302f64-4c85-417c-b21f-eeeeb7e8b9bc)
+## Installation des Drivers Virtio et Configuration de l’Adresse IP
+### Installation des Drivers Virtio
+1. Accédez à **l’explorateur de fichiers** et ouvrez le disque virtuel **virtio-win**.
+2. Sélectionnez et lancez l’installeur **x64**.
 
-![Capture d'écran 2024-11-17 154200](https://github.com/user-attachments/assets/8f24f3b3-8d8f-49ee-8ed1-c5819525564b)
+   ![x64](https://github.com/user-attachments/assets/5601b689-44d5-4d64-9d34-9ef06b2e1658)
 
-![Capture d'écran 2024-11-17 154206](https://github.com/user-attachments/assets/a7cd727b-0cd9-46af-8b02-718b34539a95)
+3. Une installation se lance. Acceptez toutes les options par défaut et ne modifiez aucun paramètre pendant le processus.
 
-![Capture d'écran 2024-11-17 154217](https://github.com/user-attachments/assets/dca2b374-86d9-4e57-a81f-5a6eae12aa67)
+   ![installVirt](https://github.com/user-attachments/assets/7256926d-ebfb-41b6-9dd6-6e47b51b6f21)
 
-![Capture d'écran 2024-11-15 214500](https://github.com/user-attachments/assets/5601b689-44d5-4d64-9d34-9ef06b2e1658)
-
-![Capture d'écran 2024-11-15 214533](https://github.com/user-attachments/assets/7256926d-ebfb-41b6-9dd6-6e47b51b6f21)
-
-![Capture d'écran 2024-11-15 214515](https://github.com/user-attachments/assets/8eaadb39-4401-4b8a-a049-10bd5a4d9a9d)
-
+   ![waitpls](https://github.com/user-attachments/assets/8eaadb39-4401-4b8a-a049-10bd5a4d9a9d)
 
 
-### Configuration du domaine
+### Configuration de l’Adresse IP
+1. Ouvrez le **Control Panel**, puis accédez à **Network & Internet > Network and Sharing Center**.
+2. Une interface Ethernet devrait être affichée. Cliquez dessus, puis sélectionnez **Properties**.
+3. Configurez ensuite l’adresse IP de votre Domain Controller, comme illustré ci-dessous :
+   - Exemple d’adresse :
+     - **IP** : 192.168.1.10
+     - **Mask** : 255.255.255.0
+     - **Gateway** : 192.168.1.1
+
+   ![eth](https://github.com/user-attachments/assets/6829a457-f173-4f8e-bd50-c6b6e50d0ebb)
+
+   ![IPDC](https://github.com/user-attachments/assets/083a4323-a9b4-4fbe-b9d8-d14e0051ba5b)
+
+
+### Renommer le Domain Controller
+1. Retournez dans le **Control Panel**, accédez à **System and Security > System > Advanced System Settings**.
+   ![image](https://github.com/user-attachments/assets/fdd5466c-507c-4f82-8f2d-83b2817fc5e3)
+
+2. Dans l’onglet **Computer Name**, cliquez sur **Change** pour renommer votre Domain Controller.
+   - Nom choisi: **DC-SRV01**.
+     - **DC** : Indique qu’il s’agit d’un contrôleur de domaine.
+     - **SRV** : Spécifie que c’est un serveur.
+     - **01** : Désigne qu’il s’agit du premier serveur.
+   - Cliquez sur **OK**, puis redémarrez si nécessaire.
+
+## Configuration de notre contrôleur de domaine
+
+Nous nous sommes basés sur le tutoriel suivant : [How to Install Active Directory on Windows Server 2022](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html).
+
+### Étape 1 : Lancer l’installation des rôles
+1. Lors du démarrage de Windows, ouvrez **Server Manager**.
+2. Cliquez sur **Manage > Add Roles and Features**.
+
+   ![2_Install_Active_Directory_AddRoles](https://github.com/user-attachments/assets/542dcfd8-9596-4468-81d2-dc6559e3fb71)
+
+3. Suivez les étapes de l’assistant « Add Roles and Features Wizard ».
+   - Cliquez sur **Next** pour commencer.
+
+   ![3_Install_Active_Directory_BeforeBegin](https://github.com/user-attachments/assets/ce2e86a0-1067-46ba-8a8d-06620a92f10b)
+
+4. **Type d’installation** :
+   - Sélectionnez **Installation basée sur les rôles ou fonctionnalités**.
+   - Cliquez sur **Next**.
+
+   ![4_Install_Active_Directory_InstallationType](https://github.com/user-attachments/assets/07758421-69d1-4dd4-9c1c-4994f501df8f)
+
+5. **Sélection du serveur** :
+   - Choisissez le serveur local, par exemple **Windows Server 2022 (local)**.
+   - Cliquez sur **Next**.
+
+   ![5_Install_Active_Directory_ServerSelection](https://github.com/user-attachments/assets/2ace4fee-5853-4d79-8412-5e6778c36f4d)
+
+### Étape 2 : Ajouter les rôles Active Directory
+1. Sur la page **Server Roles**, cochez les options suivantes :
+   - **Active Directory Domain Services**.
+   - **DNS Server**.
+   - **DHCP Server**.
+
+   ![6_Install_Active_Directory_ServerRoles](https://github.com/user-attachments/assets/40045bb2-ab2a-454f-9bca-06786c57311d)
+
+2. Cliquez sur **Add Features** lorsque cela vous est demandé.
+
+   ![7_Install_Active_Directory_AddFeatures](https://github.com/user-attachments/assets/ba25cc1f-3aef-4b27-94da-16e460e4a84f)
+
+3. Continuez à cliquer sur **Next** jusqu’à atteindre la page de résumé.
+
+   ![9_Install_Active_Directory_ADDS](https://github.com/user-attachments/assets/0bf5aab4-45d1-43f1-989b-1cc2da6d8805)
+
+4. Vérifiez vos sélections et lancez l’installation en cliquant sur **Install**.
+
+   ![11__Install_Active_Directory_Installation](https://github.com/user-attachments/assets/43bb2acf-bba9-4dbf-980b-e92972d0c3d7)
+
+### Étape 3 : Promouvoir le serveur en tant que contrôleur de domaine
+1. Une fois l’installation terminée, cliquez sur **Fermer**, puis revenez à **Server Manager**.
+2. Cliquez sur la notification jaune dans l’onglet **Manage** et sélectionnez **Promote this server to a domain controller**.
+
+   ![13_Install_Active_Directory_DomainController](https://github.com/user-attachments/assets/fff0c74c-ef1d-408c-b0c4-f717c78b9f8c)
+
+3. Dans l’assistant, sélectionnez **Add a new forest** et définissez un nom de domaine racine (ex. : **lab.local**).
+   - Cliquez sur **Next**.
+
+   ![14addnewforest](https://github.com/user-attachments/assets/077c1069-c429-42d8-9b4d-e9ccd36110e7)
+
+4. Configurez les options par défaut, définissez un mot de passe et cliquez sur **Next**.
+
+   ![15_Install_Active_Directory_DomainControllerOptions](https://github.com/user-attachments/assets/ad48b7e0-6b31-4aa9-9aed-b7195e11dcae)
+
+### Étape 4 : Finaliser la configuration
+1. Laissez les options par défaut pour les chemins et le nom NetBIOS.
+
+   ![18_Install_Active_Directory_Path](https://github.com/user-attachments/assets/323ccac6-385a-4453-8249-df6fabe2d397)
+
+2. Cliquez sur **Next** pour passer à l’installation.
+
+   ![20_Install_Active_Directory_CheckPrerequisites](https://github.com/user-attachments/assets/a16c8f36-284b-492a-a47a-022ef8e72f66)
+
+3. Une fois l’installation terminée, redémarrez votre serveur pour appliquer les changements.
+
+
+
+
+
+
+
+
+
+
+
+
+## Configuration du domaine
 1. Modifier le nom du serveur et configurer le fuseau horaire.
 
 ![Capture d'écran 2024-11-17 161107](https://github.com/user-attachments/assets/dc79f45d-3884-4859-a92d-fbe4d22d5bbd)
 
 2. Attribuer une adresse IP statique.
 
-![Capture d'écran 2024-11-15 215838](https://github.com/user-attachments/assets/083a4323-a9b4-4fbe-b9d8-d14e0051ba5b)
 
 3. Installer les rôles et fonctionnalités :
    - Active Directory Domain Services
@@ -356,6 +463,7 @@ Vous pouvez rencontrer un décalage entre votre souris et celle de Windows à ca
 1. [Documentation Active Directory de M. Batugowski](#)
 2. [Tutoriel VLAN et sous-réseaux](#)
 3. [Labo 3 - AD](https://moodle.ephec.be/pluginfile.php/801939/mod_resource/content/0/Labo3-Active%20Directory.pdf)
+4. [How to Install Active Directory on Windows Server 2022](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html)
 
 # Problèmes
 ## Affichage SPICE
