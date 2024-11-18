@@ -3,21 +3,6 @@
 * Istas Loan
 * Delcorte Maxime
 
-# Table des matières
-1. [Introduction](#introduction)
-2. [Prérequis](#prérequis)
-   - [Préparation de l'espace de stockage](#préparation-de-lespace-de-stockage)
-   - [Installation de Windows Server](#installation-de-windows-server)
-3. [Configuration du domaine](#configuration-du-domaine)
-4. [Gestion de l'Active Directory](#gestion-de-lactive-directory)
-   - [Création des Organizational Units (OU)](#création-des-organizational-units-ou)
-   - [Ajout d'utilisateurs et de groupes](#ajout-dutilisateurs-et-de-groupes)
-   - [Ajout du poste client au domaine](#ajout-du-poste-client-au-domaine)
-5. [Gestion des stratégies de domaine](#gestion-des-stratégies-de-domaine)
-   - [Configuration des GPO](#configuration-des-gpo)
-6. [Questions et Réponses](#questions-et-réponses)
-7. [Références](#références)
-
 # Introduction & Mise en Contexte
 
 Dans ce laboratoire, nous allons explorer et configurer le service **Active Directory** (AD) sur un environnement virtualisé. Ce laboratoire fait suite aux exercices précédents où l'infrastructure était composée de trois machines virtuelles :
