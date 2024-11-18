@@ -43,69 +43,77 @@ Ces modifications nous permettront de déployer un environnement Active Director
 
 # Prérequis
 
-Dans ce laboratoire, nous allons manipuler des ISO relativement volumineux. Il est donc essentiel de libérer de l’espace de stockage inutilisé pour éviter tout problème de capacité.
+Avant de débuter la configuration de l'Active Directory, il est essentiel de préparer notre environnement de stockage. Dans ce laboratoire, nous aurons besoin de libérer de l'espace pour télécharger et stocker des fichiers ISO volumineux. Ce processus s’appuie sur les étapes précédentes décrites dans les laboratoires antérieurs.
 
-Avant le [Laboratoire 2 : Clustering et SAN](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation), les disques de nos machines virtuelles étaient stockés sur un espace de stockage **ZFS** configuré en miroir (RAID 1). Depuis, nous avons migré ces disques vers un espace de stockage partagé, rendant l’ancien pool ZFS obsolète. 
+## Contexte : Libération de l'espace ZFS
 
-Cependant, avant de supprimer cet espace, **assurez-vous que toutes les VMs ont bien été migrées vers le stockage partagé**. Lors de la migration (comme décrit dans les précédents wikis), veillez à sélectionner le nouvel espace partagé entre les deux hyperviseurs. Si cette étape n’est pas correctement réalisée, les données restantes sur le ZFS seront perdues.
+Lors du [laboratoire 2 : Clustering et SAN](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation), nous avons migré les disques de nos machines virtuelles (VMs) vers un espace de stockage partagé entre deux hyperviseurs. Avant cette migration, les disques étaient stockés sur un espace de type **ZFS** constitué de deux disques. Ces disques ne sont désormais plus utilisés pour le stockage actif et peuvent être libérés.
 
-## Libération de l’espace de stockage ZFS
+Cependant, avant de supprimer le stockage ZFS, assurez-vous que toutes les VMs ont été migrées avec succès vers l’espace de stockage partagé. Cette étape est cruciale, car la suppression prématurée du stockage ZFS entraînerait une perte définitive des données restantes.
 
-### 1. Suppression de la référence au ZFS dans le stockage
-Dans **Datacenter > Storage**, supprimez le stockage ZFS existant (dans cet exemple, nommé "VMs").
-
-![Suppression ZFS](https://github.com/user-attachments/assets/4bdf4c4b-0947-4d72-8765-1af40610b044)
-
-### 2. Suppression du pool ZFS
-Le pool ZFS peut être supprimé de deux manières :
-
-#### Via l'interface graphique :
-- Accédez à **Disks > ZFS** sur le premier hyperviseur (par exemple, **hyp-111**).
-- Supprimez le pool ZFS en sélectionnant l’option correspondante.
-
-![Suppression Pool ZFS via GUI](https://github.com/user-attachments/assets/ecfa0ef7-693e-4da6-af0b-aade6155f05d)
-
-#### Via la ligne de commande :
-- Ouvrez le shell de l’hyperviseur.
-- Listez les pools ZFS disponibles :
-  ```bash
-  zpool list
-  ```
-  ![Commande zpool list](https://github.com/user-attachments/assets/4272695f-7072-4355-b28d-74cc6ad85ff8)
-- Détruisez le pool ZFS :
-  ```bash
-  zpool destroy VMs
-  ```
-  ![Commande zpool destroy](https://github.com/user-attachments/assets/d8b9cf41-f642-4c57-992d-8bfa8649aba2)
-
-### 3. Nettoyage des disques utilisés par ZFS
-Pour réutiliser les disques ayant servi au pool ZFS :
-- Allez dans **Disks**.
-- Identifiez les disques marqués comme **ZFS**.
-- Utilisez l’option **Wipe** pour les nettoyer et les rendre disponibles pour d’autres utilisations.
-
-![Nettoyage Disques](https://github.com/user-attachments/assets/eb297798-d4bd-485a-b528-58a0c737789d)
-![Confirmation Nettoyage](https://github.com/user-attachments/assets/c945c55f-8d7d-4f2b-aabe-7e6cf66833e0)
-
-> **Remarque** : Le disque affiché dans l’exemple (**/dev/vdb1**) peut ne plus être en ZFS si le screenshot a été pris après les manipulations.
+Pendant la migration (comme montré dans les tutoriels précédents), il sera demandé de sélectionner l’espace de stockage cible. Veillez à choisir l’espace partagé entre les deux hyperviseurs.
 
 
-## Création d’un nouvel espace de stockage
+## Étape 1 : Suppression des références au stockage ZFS
 
-Une fois les disques nettoyés, vous pouvez les réutiliser pour créer un nouveau stockage, par exemple pour stocker les fichiers ISO nécessaires à ce laboratoire.
-
-1. Accédez à **Disks > Directory** dans l’interface de l’hyperviseur.
-2. Créez un nouveau répertoire, par exemple nommé **AD**.
-
-![Création Directory AD](https://github.com/user-attachments/assets/046c478d-f811-4107-8211-fefa2cc9d40e)
-![Configuration Directory AD](https://github.com/user-attachments/assets/6bdcdeee-6ba1-4216-ac36-111bc6cf6249)
-
-### Référencement dans le Datacenter
-La création du répertoire génère automatiquement une référence dans **Datacenter > Storage**. Si cela ne se fait pas, ajoutez manuellement un nouvel espace de stockage de type **Directory**, en spécifiant le chemin du répertoire créé (par exemple, **/mnt/pve/AD**).
-
-![Référencement Storage AD](https://github.com/user-attachments/assets/6e1c2cf7-b58d-4056-a63c-0c1b18cb891c)
+1. Rendez-vous dans **Datacenter > Storage**.
+2. Identifiez le stockage ZFS à supprimer (nommé ici "VMs").
+3. Supprimez ce stockage en cliquant sur le bouton approprié.  
+   ![SuppZFS](https://github.com/user-attachments/assets/4bdf4c4b-0947-4d72-8765-1af40610b044)
 
 
+## Étape 2 : Suppression du pool ZFS
+
+### Via l'interface graphique (GUI) :
+
+1. Ouvrez l'interface de gestion de l’hyperviseur principal (**hyp-111**).
+2. Naviguez vers **Disks > ZFS**.
+3. Sélectionnez le pool ZFS et cliquez sur « Supprimer ».  
+   ![SuppPoolGUI](https://github.com/user-attachments/assets/ecfa0ef7-693e-4da6-af0b-aade6155f05d)
+
+### Via la ligne de commande (CLI) :
+
+1. Accédez au **Shell** de l’hyperviseur.
+2. Listez les pools ZFS existants avec la commande :  
+   ```bash
+   zpool list
+   ```
+   ![zpoollist](https://github.com/user-attachments/assets/4272695f-7072-4355-b28d-74cc6ad85ff8)
+3. Détruisez le pool ZFS avec :  
+   ```bash
+   zpool destroy VMs
+   ```
+   ![zpooldes](https://github.com/user-attachments/assets/d8b9cf41-f642-4c57-992d-8bfa8649aba2)
+
+
+## Étape 3 : Nettoyage des disques utilisés pour ZFS
+
+Les disques utilisés pour le pool ZFS doivent être nettoyés avant de pouvoir être réutilisés.
+
+1. Accédez à **Disks** dans l'interface de l’hyperviseur.
+2. Identifiez les disques marqués comme **ZFS in use**.
+3. Effectuez un « Wipe » (nettoyage) sur chacun de ces disques pour les réinitialiser.  
+   ![wipe](https://github.com/user-attachments/assets/eb297798-d4bd-485a-b528-58a0c737789d)  
+   ![wipe2](https://github.com/user-attachments/assets/c945c55f-8d7d-4f2b-aabe-7e6cf66833e0)
+
+Note : Les disques affichés peuvent varier. Par exemple, le disque `/dev/vdb1` apparaît ici comme étant occupé par une configuration actuelle, mais dans votre cas, il devrait être marqué comme **ZFS**.
+
+
+## Étape 4 : Création d’un nouvel espace de stockage
+
+Une fois les disques nettoyés, vous pouvez en utiliser un pour créer un nouvel espace de stockage destiné à l'Active Directory.
+
+1. **Créer un répertoire sur le disque :**
+   - Accédez à **Disks > Directory** dans l’interface de l’hyperviseur.
+   - Créez un nouveau répertoire que vous nommez, par exemple, **AD**.  
+     ![AD](https://github.com/user-attachments/assets/046c478d-f811-4107-8211-fefa2cc9d40e)
+
+2. **Ajouter une référence dans Datacenter :**
+   - La création du répertoire génère automatiquement une référence dans **Datacenter > Storage**.
+   - Si ce n’est pas le cas, ajoutez manuellement un stockage de type **Directory** en spécifiant le chemin du répertoire créé (ex. : `/mnt/pve/AD`).  
+     ![StorAD](https://github.com/user-attachments/assets/6e1c2cf7-b58d-4056-a63c-0c1b18cb891c)
+
+En suivant ces étapes, vous aurez libéré de l’espace sur vos disques et mis en place un environnement de stockage adapté pour héberger les ISOs et autres données nécessaires pour la configuration de l'Active Directory.
 
 
 ## Installation de Windows Server
