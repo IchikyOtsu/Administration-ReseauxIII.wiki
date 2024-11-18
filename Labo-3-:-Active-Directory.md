@@ -504,8 +504,34 @@ Add-DnsServerResourceRecordPtr -ZoneName "1.11.10.in-addr.arpa" -Name "10" -PtrD
 - **PtrDomainName** : nom d'hôte complet (FQDN).
 - **TimeToLive** : optionnel, spécifie la durée de mise en cache.
 
+## Configuration des OU, des GPO, des USERS et de l'AD en général
+
+Dans le server manager dans tools on ouvre le Active directory Users and computers, on arrive sur l'interface de gestion de l'active directory.
+
+![ADU&C](https://github.com/user-attachments/assets/8795e63d-c2eb-4bfe-9ce2-2d4f722e68ff)
+
+A la racine de notre domaine, il existe déjà des “conteneurs” (builtin, Users, etc.). Ces conteneurs ne sont pas très pratiques, car ils ont une structure non hiérarchique. Il est donc plutôt recommandé d’utiliser des OU à la place. 
+
+Nous allons donc créer des OU à la place :
+- utilisateurs
+- groupes
+- ordinateurs
+
+![newou](https://github.com/user-attachments/assets/69de01a6-d2dd-4ae8-95cd-8a013d35a895)
+
+![ou3](https://github.com/user-attachments/assets/d7022bff-2191-4c40-9b90-dcdda6804e30)
+
+On crée un groupe avec clic droit new group, on crée un groupe étudiant : 
+
+![group](https://github.com/user-attachments/assets/abb4dc80-86a5-4791-bab9-a47d6f3b0e82)
+
+Puis on crée des utilisateurs en cliquant sur new user : 
+
+![user](https://github.com/user-attachments/assets/a5a9396b-dd5e-4986-8180-6542156300c0)
 
 
+On en a créé un par élève, et on spécifie qu'il na pas besoin de changer le mot de passe et qu'il l'expire jamais. 
+![mdpuser](https://github.com/user-attachments/assets/4597d226-821b-4345-badb-3c91af9631ef)
 
 
 
