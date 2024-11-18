@@ -162,8 +162,9 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 ---
 
 ### Références
-- [Documentation Active Directory de M. Batugowski](#)
-- [Tutoriel VLAN et sous-réseaux](#)
+1. [Documentation Active Directory de M. Batugowski](#)
+2. [Tutoriel VLAN et sous-réseaux](#)
+3. [Labo 3 - AD](https://moodle.ephec.be/pluginfile.php/801939/mod_resource/content/0/Labo3-Active%20Directory.pdf)
 
 ### Problèmes
 
@@ -175,3 +176,4 @@ Exploration du service Active Directory et mise en place d'une infrastructure r�
 
 ![Capture d'écran 2024-11-15 221056](https://github.com/user-attachments/assets/8bbe9266-fe50-4765-b3d8-d9696bd23432)
 
+ 
