@@ -413,6 +413,106 @@ Notre VM se trouve dans le **VLAN 111** et le client dans le **VLAN 112**. Pour 
 
 
 
+## Configuration du serveur DNS
+Dans cette partie, nous allons d'abord configurer une zone de recherche inversée sur notre serveur DNS lié à l'Active Directory. Ensuite, nous verrons comment créer des enregistrements PTR pour assurer la résolution inverse des adresses IP.
+
+### Création d'une zone de recherche inversée
+
+La **zone de recherche inversée** permet de résoudre des adresses IP en noms d'hôte, à l'inverse de la résolution classique. Par exemple, une requête DNS pour l'adresse IP `10.11.1.10` retourne le nom d'hôte correspondant. Par défaut, cette zone n'existe pas, ce qui est visible lorsqu'on utilise une commande comme `nslookup` :
+
+![nslookup](https://github.com/user-attachments/assets/cf02c50c-24b5-41c0-bd0a-6507e48d6869)
+
+1. **Ouvrir l'interface DNS** :
+   - Dans **Server Manager**, ouvrez **Tools > DNS**.
+   - Vous pouvez visualiser vos **zones de recherche directes** existantes et constater que la section des **zones de recherche inversée** est vide.
+
+![toolDNS](https://github.com/user-attachments/assets/435d32fe-9b9d-47a6-ac1f-0e85392ff4b3)
+
+![zrd](https://github.com/user-attachments/assets/06262703-d5d2-49af-b43e-f4a00399bca5)
+
+![zrp](https://github.com/user-attachments/assets/6bd7f161-896a-4c08-95b8-34d07f6a2476)
+
+
+2. **Créer une nouvelle zone** :
+   - Faites un clic droit sur **Zones de recherche inversée** et sélectionnez **New Zone...**.
+
+![image](https://github.com/user-attachments/assets/72c0690e-4252-44a7-8983-266e79b1086d)
+
+3. **Configurer la zone** :
+   - Sélectionnez **Primary Zone** et cochez l'option pour inscrire cette zone dans l'Active Directory.
+   - Cliquez sur **Next**.
+
+![DNSNEWZONE](https://github.com/user-attachments/assets/1b7b1b6f-8eea-4cd0-be0e-b6a9c6743bb6)
+
+4. **Répliquer la zone** :
+   - Choisissez l'option pour répliquer la zone sur l'ensemble des serveurs DNS du domaine.
+
+![Rep](https://github.com/user-attachments/assets/7ec08040-a815-4b72-8af2-ed0b129e2a01)
+
+5. **Sélectionner le type de zone** :
+   - Optez pour une **zone de recherche inversée IPv4**, car nous travaillons avec des adresses IPv4
+
+![Rev](https://github.com/user-attachments/assets/e8d15945-0351-4036-9f8d-715a644a86d6)
+
+6. **Configurer l'ID réseau** :
+- L'étape "Nom de la zone de recherche inversée" est importante, car elle contient le champ "ID réseau" où on doit déclarer le sous-réseau concerné par la zone de recherche inversée. 
+- J'indique "`10.11.1.1`", car cette zone est associée au réseau "`10.11.1.0/24`". On peut voir que la zone sera nommée : `1.11.10.in-addr.arpa`.
+
+![arpa](https://github.com/user-attachments/assets/e141231e-d318-4bb4-9ec0-c2c607d00119)
+
+7. **Configurer les mises à jour dynamiques** :
+   - Sélectionnez **Allow only secure dynamic updates** pour protéger la zone.
+
+![dyna](https://github.com/user-attachments/assets/a18de845-28d6-4bb3-89e7-d9239b58059e)
+
+8. **Finaliser la création** :
+   - Cliquez sur **Finish**. La zone de recherche inversée apparaît immédiatement dans l'interface.
+
+   ![termarp](https://github.com/user-attachments/assets/134ecd56-a111-49ce-a111-2b38d5284aa6)
+
+   ![zonenslook](https://github.com/user-attachments/assets/0134cb94-b3e1-41ec-b278-447b3d800a02)
+
+### Création d'un enregistrement PTR
+
+1. **Ajouter un enregistrement PTR** :
+   - Faites un clic droit sur la zone de recherche inversée et sélectionnez **New Pointer (PTR)**.
+
+   ![ptr](https://github.com/user-attachments/assets/0d06a113-96cb-4827-9110-3db0d16ea98e)
+
+2. **Configurer l’enregistrement PTR** :
+   - Entrez l'adresse IP de l'hôte (par exemple : `10.11.1.10`) et son nom d'hôte complet (FQDN), comme `DC-SRV01.lab.local`.
+   - Cliquez sur **OK** pour valider.
+
+   ![image](https://github.com/user-attachments/assets/053d92c8-82ad-4744-abaa-c43ea4577b15)
+
+3. **Vérifier l’enregistrement** :
+   - L'enregistrement PTR est maintenant disponible. Il est statique et n'expirera pas.
+
+4. **Test avec nslookup** :
+   - Effectuez une requête `nslookup` pour vérifier que la résolution inversée fonctionne. Cette fois-ci, le serveur retourne le nom d'hôte correspondant à l'adresse IP.
+
+   ![NSlookup](https://github.com/user-attachments/assets/34d6bd0d-2832-4e76-9174-6f86b6e32d96)
+
+Pour gagner du temps lors de la configuration de multiples hôtes, vous pouvez utiliser la commande PowerShell suivante :
+
+```powershell
+Add-DnsServerResourceRecordPtr -ZoneName "1.11.10.in-addr.arpa" -Name "10" -PtrDomainName "DC-SRV01.lab.local" -TimeToLive 01:00:00
+```
+
+- **ZoneName** : nom de la zone de recherche inversée.
+- **Name** : dernier octet de l'adresse IP (par exemple : `10` pour `10.11.1.10`).
+- **PtrDomainName** : nom d'hôte complet (FQDN).
+- **TimeToLive** : optionnel, spécifie la durée de mise en cache.
+
+
+
+
+
+
+
+
+
+
 
 ## Configuration du domaine
 1. Modifier le nom du serveur et configurer le fuseau horaire.
@@ -507,6 +607,8 @@ Notre VM se trouve dans le **VLAN 111** et le client dans le **VLAN 112**. Pour 
 2. [Tutoriel VLAN et sous-réseaux](#)
 3. [Labo 3 - AD](https://moodle.ephec.be/pluginfile.php/801939/mod_resource/content/0/Labo3-Active%20Directory.pdf)
 4. [How to Install Active Directory on Windows Server 2022](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html)
+5. [DNS sous Windows Server 2022 – Comment configurer une zone de recherche inversée ?](https://www.it-connect.fr/dns-sous-windows-server-2022-comment-configurer-une-zone-de-recherche-inversee/)
+
 
 # Problèmes
 ## Affichage SPICE
