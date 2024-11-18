@@ -147,31 +147,49 @@ Puisque nous utilisons un matériel virtuel basé sur **virtio** (recommandé po
 - **Windows Server ISO** : Ce fichier contient le système d'exploitation que nous utiliserons pour configurer **VM1-Server**.
 - **Drivers virtio ISO** : Vous devrez insérer cet ISO lors de l'installation de Windows pour fournir les drivers nécessaires à la reconnaissance du matériel virtuel (disques, cartes réseau, etc.).
 
-# Configuration du domain controler VM1-Server
-Notre VM1-Server est encore sous linux, nous allons nous servir du bootloader déjà présent pour installer Windows server 2022 dans cette partie vous propose une configuration pas à pas. Notant toutes les erreurs et conseils. 
+# Configuration du Domain Controller VM1-Server
+Notre VM1-Server est encore sous Linux. Nous allons utiliser le bootloader déjà présent pour installer Windows Server 2022. Cette partie détaille la configuration étape par étape, en tenant compte des erreurs potentielles et des conseils associés.
 
 ## Configuration du Hardware et des options
 
 ### Hardware
-Avant toute chose dans VM1>Hardware il nous faut ajouter deux CD/DVD Drive menant vers l'espace de stockage AD, un vers l'iso de windows, un vers l'iso des virtio.
+1. **Ajout de deux lecteurs CD/DVD** :
+   - Accédez à **VM1 > Hardware**.
+   - Ajoutez deux lecteurs CD/DVD :
+     - L’un pointant vers l’ISO de **Windows Server 2022**.
+     - L’autre pointant vers l’ISO des drivers **virtio**.
+
 ![ADW](https://github.com/user-attachments/assets/935bce26-c0ff-47a9-bf08-a802fd5c98d4)
 ![ADV](https://github.com/user-attachments/assets/59c48917-b59a-4976-a591-852f392d55e9)
 ![HARD](https://github.com/user-attachments/assets/f26b2ee5-f8bd-462c-ae2d-09a3687c757b)
 
-Nous allons également donné plus de place au Hard Disk dans le même onglet, on clique dessus puis Disk action et resize, nous avons ajouté 40G il ne faut pas dépassé 50. 
+2. **Ajustement de la taille du disque dur** :
+   - Cliquez sur le disque dur dans **Hardware**.
+   - Sélectionnez **Disk action > Resize**.
+   - Ajoutez 40 Go supplémentaires. Veillez à ne pas dépasser 50 Go.
+
 ![Resize](https://github.com/user-attachments/assets/2e8b755a-c455-4700-af0d-aac9b9397b27)
 
-Toujours dans hardware, on modifie le display et on choisit SPICE, cela nous servira pour pouvoir déverouiller windows et nous permettra un meilleur affichage et gestion des touches. 
+3. **Modification du paramètre Display** :
+   - Toujours dans l’onglet **Hardware**, modifiez le paramètre **Display**.
+   - Sélectionnez **SPICE** pour permettre une meilleure gestion de l’affichage et des touches sous Windows.
 
 ![Spice](https://github.com/user-attachments/assets/7489ad7e-57ea-4c17-933a-2cacd87be978)
 
 ### Option 
-Maintenant on va dans l'onglet VM1>Options. On modifie le Boot Order de sorte à ce que l'iso windows soit en premier et les virtio en deuxième. Ce n'est pas forcément nécessaire mais cela nous permettra de lancer l'installation dès le démarrage. 
+1. **Ordre de démarrage (Boot Order)** :
+   - Allez dans **VM1 > Options**.
+   - Modifiez l'ordre de démarrage pour que :
+     - L’ISO de Windows soit prioritaire.
+     - L’ISO des drivers virtio soit en second.
+   - Cette configuration permet de démarrer directement sur l’installation de Windows lors du lancement de la VM.
 
-On reviendra plus tard dans les options pour règler quelques problèmes. 
+> **Note :** Des ajustements supplémentaires seront effectués dans cet onglet pour résoudre d'éventuels problèmes après l’installation.
 
-## Installation de windows 
 ![BootOr](https://github.com/user-attachments/assets/61729e3d-87e5-4188-a36d-f714d9149ed4)
+
+## Installation de windows server 2022
+
 
 
 ![Capture d'écran 2024-11-15 191449](https://github.com/user-attachments/assets/d1ac1739-474c-42cf-93ae-b379d41e051d)
