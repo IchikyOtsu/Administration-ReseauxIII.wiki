@@ -141,7 +141,7 @@ Puisque nous utilisons un matériel virtuel basé sur **virtio** (recommandé po
    `https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso`
 3. Cliquez sur **Query URL**, puis sur **Download** pour télécharger les drivers virtio.  
    `https://github.com/user-attachments/assets/f5f21c85-78d7-4a2d-bc3a-1719974c9a01`
-
+ ![ADISO](https://github.com/user-attachments/assets/f5f21c85-78d7-4a2d-bc3a-1719974c9a01)
 ### Notes importantes
 
 - **Windows Server ISO** : Ce fichier contient le système d'exploitation que nous utiliserons pour configurer **VM1-Server**.
