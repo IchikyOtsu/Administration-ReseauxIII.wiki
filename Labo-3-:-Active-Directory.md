@@ -504,87 +504,134 @@ Add-DnsServerResourceRecordPtr -ZoneName "1.11.10.in-addr.arpa" -Name "10" -PtrD
 - **PtrDomainName** : nom d'hôte complet (FQDN).
 - **TimeToLive** : optionnel, spécifie la durée de mise en cache.
 
-## Configuration des OU, des GPO, des USERS et de l'AD en général
 
-Dans le server manager dans tools on ouvre le Active directory Users and computers, on arrive sur l'interface de gestion de l'active directory.
+
+
+
+
+
+## Configuration des OU, des GPO, des utilisateurs et de l'Active Directory en général
+
+Dans **Server Manager**, accédez à **Tools > Active Directory Users and Computers** pour ouvrir l'interface de gestion de l'Active Directory.
 
 ![ADU&C](https://github.com/user-attachments/assets/8795e63d-c2eb-4bfe-9ce2-2d4f722e68ff)
 
-A la racine de notre domaine, il existe déjà des “conteneurs” (builtin, Users, etc.). Ces conteneurs ne sont pas très pratiques, car ils ont une structure non hiérarchique. Il est donc plutôt recommandé d’utiliser des OU à la place. 
-
-Nous allons donc créer des OU à la place :
-- utilisateurs
-- groupes
-- ordinateurs
-
-![newou](https://github.com/user-attachments/assets/69de01a6-d2dd-4ae8-95cd-8a013d35a895)
-
-![ou3](https://github.com/user-attachments/assets/d7022bff-2191-4c40-9b90-dcdda6804e30)
-
-On crée un groupe avec clic droit new group, on crée un groupe étudiant : 
-
-![group](https://github.com/user-attachments/assets/abb4dc80-86a5-4791-bab9-a47d6f3b0e82)
-
-Puis on crée des utilisateurs en cliquant sur new user : 
-
-![user](https://github.com/user-attachments/assets/a5a9396b-dd5e-4986-8180-6542156300c0)
+À la racine de notre domaine, vous trouverez des "conteneurs" existants tels que **builtin** ou **Users**. Ces conteneurs ne sont pas pratiques, car ils manquent de structure hiérarchique. Il est donc recommandé de créer des **Organizational Units (OU)** à la place.
 
 
-On en a créé un par élève, et on spécifie qu'il na pas besoin de changer le mot de passe et qu'il l'expire jamais. 
 
-![mdpuser](https://github.com/user-attachments/assets/4597d226-821b-4345-badb-3c91af9631ef)
+### Création des OU
 
-On clique ensuite sur les properties du groupe et on ajouter des membres 
+Nous allons créer trois OU pour organiser nos objets Active Directory :
+- **Utilisateurs**
+- **Groupes**
+- **Ordinateurs**
 
-![pro](https://github.com/user-attachments/assets/e5cdfe06-e35c-4113-a2c8-ddceaf945059)
+1. Faites un clic droit sur votre domaine > **New > Organizational Unit**.
+2. Entrez le nom de l’OU, puis validez.
 
-On clique sur add, puis advanced
+   ![newou](https://github.com/user-attachments/assets/69de01a6-d2dd-4ae8-95cd-8a013d35a895)
 
-![addf](https://github.com/user-attachments/assets/ed32e3f2-cb69-43b0-889d-574c31f82249)
-
-On cherche les noms et on clique sur find puis on les ajoutes, j'ajoute les trois élèves au groupe student
-
-![studentadd](https://github.com/user-attachments/assets/7555992e-c334-4c7a-9315-34479b6d5acf)
-
-On applique les changements et c'est bon. 
+   ![ou3](https://github.com/user-attachments/assets/d7022bff-2191-4c40-9b90-dcdda6804e30)
 
 
-# Configuration de la machine routeur linux VM0
+### Création des groupes
 
-Tout est bon au niveau de la configuration actuelle, seul quelque chose manque, le DHCP doit passer par le routeur pour aller d'un réseau à l'autre. Le soucis c'est que certaines requêtes DHCP ne passent pas du fait qu'il s'agit de Broadcast.
+1. Dans l’OU **Groupes**, faites un clic droit > **New > Group**.
+2. Créez un groupe nommé **Etudiants** (ou tout autre nom approprié).
 
-Il va donc falloir installer : `apt install isc-dhcp-relay`
-
-qui va nous permettre de rediriger les requêtes vers 10.11.1.10, tout ce qu'il faut faire est de le spécifier lors de l'installation. 
-
-![dhcprelay](https://github.com/user-attachments/assets/d8e2ee09-d4a9-44d0-a8dd-eb2c804ae2ce)
-
-# Configuration de la machine cliente
-L'installation de windows, les configurations hardaware et options sont exactement les mêmes que pour le domain controler. Une fois arrivé sur le bureau, dans control panel, system and security, system puis advanced system settings on peux modifier le nom de domaine et mettre le notre et renommer le PC. 
-
-![welcome](https://github.com/user-attachments/assets/dc79f45d-3884-4859-a92d-fbe4d22d5bbd)
+   ![group](https://github.com/user-attachments/assets/abb4dc80-86a5-4791-bab9-a47d6f3b0e82)
 
 
-Voilà le résultat d'un `ipconfig`, tout devrais se configurer parfaitement. 
+### Création des utilisateurs
 
-![ipconfig](https://github.com/user-attachments/assets/07dea78e-e440-4cfd-bb4b-07613aae6ed4)
+1. Accédez à l’OU **Utilisateurs**.
+2. Faites un clic droit > **New > User**.
+3. Remplissez les champs pour chaque utilisateur (un par élève, par exemple).
+4. Spécifiez que les mots de passe :
+   - Ne nécessitent pas de changement lors de la première connexion.
+   - N’expirent jamais.
 
-Si notre dns à bien été configuré le logo ethernet apparait en bas à droite. 
+   ![user](https://github.com/user-attachments/assets/a5a9396b-dd5e-4986-8180-6542156300c0)
 
-![ethernet](https://github.com/user-attachments/assets/7591ff10-2ea4-4ef9-b257-33c6176ab98a)
-
-Notre poste client devrais même être accessible : 
-
-![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
-
-![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
+   ![mdpuser](https://github.com/user-attachments/assets/4597d226-821b-4345-badb-3c91af9631ef)
 
 
-Nous accédons à internet sans soucis : 
+### Ajout des utilisateurs au groupe
 
-![pingoogle](https://github.com/user-attachments/assets/23009692-7a93-4106-8159-9ae38f1cea69)
+1. Faites un clic droit sur le groupe **Etudiants** > **Properties** > onglet **Members**.
 
-![ytb](https://github.com/user-attachments/assets/d2722eec-5605-4dc8-96f2-062136b5f094)
+   ![pro](https://github.com/user-attachments/assets/e5cdfe06-e35c-4113-a2c8-ddceaf945059)
+
+2. Cliquez sur **Add**, puis sur **Advanced** pour rechercher les utilisateurs.
+3. Cliquez sur **Find Now**, sélectionnez les utilisateurs souhaités, puis ajoutez-les au groupe.
+
+   ![addf](https://github.com/user-attachments/assets/ed32e3f2-cb69-43b0-889d-574c31f82249)
+
+   ![studentadd](https://github.com/user-attachments/assets/7555992e-c334-4c7a-9315-34479b6d5acf)
+
+4. Appliquez les modifications pour finaliser l’ajout.
+
+
+## Configuration de la machine routeur Linux (VM0)
+
+Pour permettre au DHCP de fonctionner entre les VLANs, il est nécessaire de rediriger les requêtes DHCP, car elles sont envoyées sous forme de broadcast et ne traversent pas les réseaux.
+
+1. Installez le paquet **isc-dhcp-relay** :
+   ```bash
+   apt install isc-dhcp-relay
+   ```
+
+2. Lors de l'installation, spécifiez l’adresse du serveur DHCP (par exemple : **10.11.1.10**).
+
+   ![dhcprelay](https://github.com/user-attachments/assets/d8e2ee09-d4a9-44d0-a8dd-eb2c804ae2ce)
+
+
+## Configuration de la machine cliente
+
+L’installation et la configuration matérielle de la machine cliente sont similaires à celles du Domain Controller.
+
+1. Une fois arrivé sur le bureau, accédez à :
+   - **Control Panel > System and Security > System > Advanced System Settings**.
+2. Modifiez le nom de domaine pour intégrer la machine au domaine Active Directory, et renommez le PC si nécessaire.
+
+   ![welcome](https://github.com/user-attachments/assets/dc79f45d-3884-4859-a92d-fbe4d22d5bbd)
+
+
+### Vérifications de la connectivité
+
+1. **Commande `ipconfig`** :
+   - Vérifiez que la configuration réseau de la machine est correcte.
+   - Exemple de résultat attendu :
+
+     ![ipconfig](https://github.com/user-attachments/assets/07dea78e-e440-4cfd-bb4b-07613aae6ed4)
+
+2. **Icône Ethernet** :
+   - Si le DNS est bien configuré, l'icône Ethernet s’affiche en bas à droite de l’écran.
+
+     ![ethernet](https://github.com/user-attachments/assets/7591ff10-2ea4-4ef9-b257-33c6176ab98a)
+
+3. **Accès réseau** :
+   - La machine cliente doit être visible sur le réseau.
+
+     ![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
+
+     ![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
+
+4. **Accès à Internet** :
+   - Vérifiez que la machine peut accéder à Internet (par exemple en effectuant un ping ou en ouvrant une page web).
+
+     ![pingoogle](https://github.com/user-attachments/assets/23009692-7a93-4106-8159-9ae38f1cea69)
+
+     ![ytb](https://github.com/user-attachments/assets/d2722eec-5605-4dc8-96f2-062136b5f094)
+
+
+
+
+
+
+
+
 
 
 
