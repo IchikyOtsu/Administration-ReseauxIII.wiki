@@ -1,3 +1,8 @@
+# Groupe 11 
+* Delcroix Brice
+* Istas Loan
+* Delcorte Maxime
+
 # Introduction
 Dans ce laboratoire, nous configurons un cluster composé de deux serveurs Proxmox pour assurer la haute disponibilité, la répartition de charge, la scalabilité ainsi que la gestion centralisée. Ce cluster inclut un système de stockage en réseau (SAN) afin de permettre un partage de stockage entre hyperviseurs.
 
