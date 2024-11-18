@@ -531,11 +531,60 @@ Puis on crée des utilisateurs en cliquant sur new user :
 
 
 On en a créé un par élève, et on spécifie qu'il na pas besoin de changer le mot de passe et qu'il l'expire jamais. 
+
 ![mdpuser](https://github.com/user-attachments/assets/4597d226-821b-4345-badb-3c91af9631ef)
 
+On clique ensuite sur les properties du groupe et on ajouter des membres 
+
+![pro](https://github.com/user-attachments/assets/e5cdfe06-e35c-4113-a2c8-ddceaf945059)
+
+On clique sur add, puis advanced
+
+![addf](https://github.com/user-attachments/assets/ed32e3f2-cb69-43b0-889d-574c31f82249)
+
+On cherche les noms et on clique sur find puis on les ajoutes, j'ajoute les trois élèves au groupe student
+
+![studentadd](https://github.com/user-attachments/assets/7555992e-c334-4c7a-9315-34479b6d5acf)
+
+On applique les changements et c'est bon. 
 
 
+# Configuration de la machine routeur linux VM0
 
+Tout est bon au niveau de la configuration actuelle, seul quelque chose manque, le DHCP doit passer par le routeur pour aller d'un réseau à l'autre. Le soucis c'est que certaines requêtes DHCP ne passent pas du fait qu'il s'agit de Broadcast.
+
+Il va donc falloir installer : `apt install isc-dhcp-relay`
+
+qui va nous permettre de rediriger les requêtes vers 10.11.1.10, tout ce qu'il faut faire est de le spécifier lors de l'installation. 
+
+![dhcprelay](https://github.com/user-attachments/assets/d8e2ee09-d4a9-44d0-a8dd-eb2c804ae2ce)
+
+# Configuration de la machine cliente
+L'installation de windows, les configurations hardaware et options sont exactement les mêmes que pour le domain controler. Une fois arrivé sur le bureau, dans control panel, system and security, system puis advanced system settings on peux modifier le nom de domaine et mettre le notre et renommer le PC. 
+
+![welcome](https://github.com/user-attachments/assets/dc79f45d-3884-4859-a92d-fbe4d22d5bbd)
+
+
+Voilà le résultat d'un `ipconfig`, tout devrais se configurer parfaitement. 
+
+![ipconfig](https://github.com/user-attachments/assets/07dea78e-e440-4cfd-bb4b-07613aae6ed4)
+
+Si notre dns à bien été configuré le logo ethernet apparait en bas à droite. 
+
+![ethernet](https://github.com/user-attachments/assets/7591ff10-2ea4-4ef9-b257-33c6176ab98a)
+
+Notre poste client devrais même être accessible : 
+
+![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
+
+![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
+
+
+Nous accédons à internet sans soucis : 
+
+![pingoogle](https://github.com/user-attachments/assets/23009692-7a93-4106-8159-9ae38f1cea69)
+
+![ytb](https://github.com/user-attachments/assets/d2722eec-5605-4dc8-96f2-062136b5f094)
 
 
 
@@ -543,7 +592,6 @@ On en a créé un par élève, et on spécifie qu'il na pas besoin de changer le
 ## Configuration du domaine
 1. Modifier le nom du serveur et configurer le fuseau horaire.
 
-![Capture d'écran 2024-11-17 161107](https://github.com/user-attachments/assets/dc79f45d-3884-4859-a92d-fbe4d22d5bbd)
 
 2. Attribuer une adresse IP statique.
 
@@ -563,7 +611,7 @@ On en a créé un par élève, et on spécifie qu'il na pas besoin de changer le
 
 ![Capture d'écran 2024-11-15 223617](https://github.com/user-attachments/assets/3d8bcd96-af74-4f65-9098-651b003c810a)
 
-![Capture d'écran 2024-11-17 145954](https://github.com/user-attachments/assets/d8e2ee09-d4a9-44d0-a8dd-eb2c804ae2ce)
+
 
 ![Capture d'écran 2024-11-17 152147](https://github.com/user-attachments/assets/80757e5e-97bc-4685-b7ee-9a891685665d)
 
@@ -606,9 +654,6 @@ On en a créé un par élève, et on spécifie qu'il na pas besoin de changer le
 3. Déplacer la machine dans l’OU "Ordinateurs".
 4. Vérifier l’accès utilisateur.
 
-![lol](https://github.com/user-attachments/assets/944f48f9-b41e-4511-ad92-7d254dc77de6)
-
-![Capture d'écran 2024-11-17 161238](https://github.com/user-attachments/assets/a4e8e0bb-8da3-428f-84db-800022080b32)
 
 ---
 
