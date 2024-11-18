@@ -626,99 +626,16 @@ L’installation et la configuration matérielle de la machine cliente sont simi
      ![ytb](https://github.com/user-attachments/assets/d2722eec-5605-4dc8-96f2-062136b5f094)
 
 
+--- In Progress
 
 
-
-
-
-
-
-
-
-
-## Configuration du domaine
-1. Modifier le nom du serveur et configurer le fuseau horaire.
-
-
-2. Attribuer une adresse IP statique.
-
-
-3. Installer les rôles et fonctionnalités :
-   - Active Directory Domain Services
-
-![Capture d'écran 2024-11-15 220249](https://github.com/user-attachments/assets/afac00cc-9c8e-4fcc-b62a-1494f020de95)
-
-   - DNS  
-
-![Capture d'écran 2024-11-17 163044](https://github.com/user-attachments/assets/9f64eda6-d63f-4ae8-b28e-48f7525cf17e)
-
-![Capture d'écran 2024-11-17 162750](https://github.com/user-attachments/assets/1d461865-3086-42e5-9708-8e76ec2f7c8e)
-
-   - DHCP
-
-![Capture d'écran 2024-11-15 223617](https://github.com/user-attachments/assets/3d8bcd96-af74-4f65-9098-651b003c810a)
-
-
-
-![Capture d'écran 2024-11-17 152147](https://github.com/user-attachments/assets/80757e5e-97bc-4685-b7ee-9a891685665d)
-
-![Capture d'écran 2024-11-17 161816](https://github.com/user-attachments/assets/5b1480fb-50ed-4408-b40f-c9d3cdad3e72)
-
-   - File sharing  
-
-![Capture d'écran 2024-11-17 171439](https://github.com/user-attachments/assets/98cc7b80-73db-4d0e-84a9-0e6b94610124)
-
-![Capture d'écran 2024-11-17 172054](https://github.com/user-attachments/assets/caa199ad-bc39-4e6f-9299-7cb7748629db)
-
-4. Promouvoir le serveur en tant que Domain Controller avec un domaine sous le TLD `formation.lab`.
-5. Vérifications :
-   - `dcdiag`
-   - `dcdiag /test:DNS`
-
----
-
-### Gestion de l'Active Directory
-
-#### Création des Organizational Units (OU)
-- Créer trois OU :
-  - Utilisateurs
-  - Groupes
-  - Ordinateurs
-
-![Capture d'écran 2024-11-15 222143](https://github.com/user-attachments/assets/93762524-eaa5-48ce-bab3-2a0c0e79bcef)
-
-![Capture d'écran 2024-11-17 150415](https://github.com/user-attachments/assets/4be31457-5536-4047-9403-673a95058740)
-
-![Capture d'écran 2024-11-17 150949](https://github.com/user-attachments/assets/0cbdb869-5853-4dfa-a00a-9a73653734e2)
-
-#### Ajout d'utilisateurs et de groupes
-- Créer un utilisateur (nos utilisateurs) dans l’OU "Utilisateurs".
-- Créer un groupe "Etudiants" dans l’OU "Groupes" et ajouter l’utilisateur.
-
-#### Ajout du poste client au domaine
-1. Configurer le serveur AD comme DNS pour le poste client.
-2. Joindre le domaine.
-3. Déplacer la machine dans l’OU "Ordinateurs".
-4. Vérifier l’accès utilisateur.
-
-
----
-
-### Gestion des stratégies de domaine
-
-#### Configuration des GPO
-- Paramètres NTP.
-- Politique de complexité des mots de passe.
-- Autorisation RDP pour le groupe "Etudiants".
-
----
 
 ### Questions et Réponses
 1. **FSMO :** Définition et explications.
 2. **GPO :** Description et utilité.
 3. **Groupes :** Différences entre Security Group et Distribution Group, et les scopes possibles.
 
----
+
 
 ### Références
 1. [Documentation Active Directory de M. Batugowski](#)
