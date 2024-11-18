@@ -18,8 +18,6 @@
 6. [Questions et Réponses](#questions-et-réponses)
 7. [Références](#références)
 
-Voici une version corrigée et enrichie pour le wiki : 
-
 # Introduction & Mise en Contexte
 
 Dans ce laboratoire, nous allons explorer et configurer le service **Active Directory** (AD) sur un environnement virtualisé. Ce laboratoire fait suite aux exercices précédents où l'infrastructure était composée de trois machines virtuelles :
@@ -43,13 +41,78 @@ La machine **VM0** conservera son rôle de routeur, permettant aux deux VLANs de
 
 Ces modifications nous permettront de déployer un environnement Active Directory fonctionnel tout en respectant la segmentation réseau existante, avec une configuration assurant la communication et l'interopérabilité entre les machines.
 
-## Prérequis
+Voici une version révisée et enrichie du point "Prérequis" pour le wiki :
 
-#### Préparation de l'espace de stockage
-- Suppression et création d'un nouvel espace de stockage de type "Directory".
-- Activation du contenu ‘ISO image’ sur Datacenter.
+---
 
-#### Installation de Windows Server
+# Prérequis
+
+Dans ce laboratoire, nous allons manipuler des ISO relativement volumineux. Il est donc essentiel de libérer de l’espace de stockage inutilisé pour éviter tout problème de capacité.
+
+Avant le [Laboratoire 2 : Clustering et SAN](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation), les disques de nos machines virtuelles étaient stockés sur un espace de stockage **ZFS** configuré en miroir (RAID 1). Depuis, nous avons migré ces disques vers un espace de stockage partagé, rendant l’ancien pool ZFS obsolète. 
+
+Cependant, avant de supprimer cet espace, **assurez-vous que toutes les VMs ont bien été migrées vers le stockage partagé**. Lors de la migration (comme décrit dans les précédents wikis), veillez à sélectionner le nouvel espace partagé entre les deux hyperviseurs. Si cette étape n’est pas correctement réalisée, les données restantes sur le ZFS seront perdues.
+
+## Libération de l’espace de stockage ZFS
+
+### 1. Suppression de la référence au ZFS dans le stockage
+Dans **Datacenter > Storage**, supprimez le stockage ZFS existant (dans cet exemple, nommé "VMs").
+
+![Suppression ZFS](https://github.com/user-attachments/assets/4bdf4c4b-0947-4d72-8765-1af40610b044)
+
+### 2. Suppression du pool ZFS
+Le pool ZFS peut être supprimé de deux manières :
+
+#### Via l'interface graphique :
+- Accédez à **Disks > ZFS** sur le premier hyperviseur (par exemple, **hyp-111**).
+- Supprimez le pool ZFS en sélectionnant l’option correspondante.
+
+![Suppression Pool ZFS via GUI](https://github.com/user-attachments/assets/ecfa0ef7-693e-4da6-af0b-aade6155f05d)
+
+#### Via la ligne de commande :
+- Ouvrez le shell de l’hyperviseur.
+- Listez les pools ZFS disponibles :
+  ```bash
+  zpool list
+  ```
+  ![Commande zpool list](https://github.com/user-attachments/assets/4272695f-7072-4355-b28d-74cc6ad85ff8)
+- Détruisez le pool ZFS :
+  ```bash
+  zpool destroy VMs
+  ```
+  ![Commande zpool destroy](https://github.com/user-attachments/assets/d8b9cf41-f642-4c57-992d-8bfa8649aba2)
+
+### 3. Nettoyage des disques utilisés par ZFS
+Pour réutiliser les disques ayant servi au pool ZFS :
+- Allez dans **Disks**.
+- Identifiez les disques marqués comme **ZFS**.
+- Utilisez l’option **Wipe** pour les nettoyer et les rendre disponibles pour d’autres utilisations.
+
+![Nettoyage Disques](https://github.com/user-attachments/assets/eb297798-d4bd-485a-b528-58a0c737789d)
+![Confirmation Nettoyage](https://github.com/user-attachments/assets/c945c55f-8d7d-4f2b-aabe-7e6cf66833e0)
+
+> **Remarque** : Le disque affiché dans l’exemple (**/dev/vdb1**) peut ne plus être en ZFS si le screenshot a été pris après les manipulations.
+
+
+## Création d’un nouvel espace de stockage
+
+Une fois les disques nettoyés, vous pouvez les réutiliser pour créer un nouveau stockage, par exemple pour stocker les fichiers ISO nécessaires à ce laboratoire.
+
+1. Accédez à **Disks > Directory** dans l’interface de l’hyperviseur.
+2. Créez un nouveau répertoire, par exemple nommé **AD**.
+
+![Création Directory AD](https://github.com/user-attachments/assets/046c478d-f811-4107-8211-fefa2cc9d40e)
+![Configuration Directory AD](https://github.com/user-attachments/assets/6bdcdeee-6ba1-4216-ac36-111bc6cf6249)
+
+### Référencement dans le Datacenter
+La création du répertoire génère automatiquement une référence dans **Datacenter > Storage**. Si cela ne se fait pas, ajoutez manuellement un nouvel espace de stockage de type **Directory**, en spécifiant le chemin du répertoire créé (par exemple, **/mnt/pve/AD**).
+
+![Référencement Storage AD](https://github.com/user-attachments/assets/6e1c2cf7-b58d-4056-a63c-0c1b18cb891c)
+
+
+
+
+## Installation de Windows Server
 1. Déployer deux machines virtuelles :
    - Une pour le serveur (Domain Controller).
    - Une pour le poste client.
