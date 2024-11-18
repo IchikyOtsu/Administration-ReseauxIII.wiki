@@ -1,4 +1,9 @@
-### Table des matières
+# Groupe 11 
+Delcroix Brice
+Istas Loan
+Delcorte Maxime
+
+# Table des matières
 1. [Introduction](#introduction)
 2. [Prérequis](#prérequis)
    - [Préparation de l'espace de stockage](#préparation-de-lespace-de-stockage)
@@ -13,14 +18,32 @@
 6. [Questions et Réponses](#questions-et-réponses)
 7. [Références](#références)
 
----
+Voici une version corrigée et enrichie pour le wiki : 
 
-### Introduction
-Exploration du service Active Directory et mise en place d'une infrastructure réseau de base avec un contrôleur de domaine (Domain Controller) et un poste client.
+# Introduction & Mise en Contexte
 
----
+Dans ce laboratoire, nous allons explorer et configurer le service **Active Directory** (AD) sur un environnement virtualisé. Ce laboratoire fait suite aux exercices précédents où l'infrastructure était composée de trois machines virtuelles :
 
-### Prérequis
+- **VM1** : Située dans le VLAN 111, cette machine Debian jouait le rôle d'un serveur standard.
+- **VM2** : Située dans le VLAN 112, une machine Debian utilisée comme poste client.
+- **VM0** : Un routeur Linux, assurant la communication entre les VLANs.
+
+Pour ce laboratoire, nous allons modifier cette configuration en réassignant les rôles des machines :
+
+- **VM1** devient **VM1-Server** : 
+  - Elle sera migrée vers Windows Server.
+  - Elle hébergera les services principaux suivants : **Active Directory Domain Services (AD DS)**, **DHCP**, et **DNS**.
+  - Cette machine restera dans le VLAN 111.
+
+- **VM2** devient **VM2-Client** : 
+  - Elle sera également migrée vers un système d'exploitation Windows.
+  - Cette machine restera dans le VLAN 112 et jouera le rôle de poste client pour tester et valider l'intégration dans le domaine AD.
+
+La machine **VM0** conservera son rôle de routeur, permettant aux deux VLANs de communiquer entre eux, tout en maintenant une séparation logique du réseau.
+
+Ces modifications nous permettront de déployer un environnement Active Directory fonctionnel tout en respectant la segmentation réseau existante, avec une configuration assurant la communication et l'interopérabilité entre les machines.
+
+## Prérequis
 
 #### Préparation de l'espace de stockage
 - Suppression et création d'un nouvel espace de stockage de type "Directory".
