@@ -637,24 +637,72 @@ In Progress
 2. **GPO :** Description et utilité.
 3. **Groupes :** Différences entre Security Group et Distribution Group, et les scopes possibles.
 
+# Problèmes
+
+Cette section regroupe tous les problèmes rencontrés au cours de la réalisation de ce TP, ainsi que les solutions apportées.
+
+## Affichage SPICE
+
+Dans ce laboratoire, il est nécessaire d’utiliser **SPICE Display** pour déverrouiller Windows avec la combinaison **CTRL+ALT+DEL**. Cependant, un problème récurrent survient rapidement : la souris est extrêmement décalée par rapport à l’affichage de Windows, rendant son utilisation très pénible. Parfois, il semble même que les curseurs "s’évitent".
+
+### Solution
+
+1. Accédez à **VM > Options** et modifiez l’option **Use tablet for pointer** :
+   - Désactivez puis réactivez cette option.
+   - Cela permet de résoudre le problème. La souris peut avoir une légère latence, mais suit correctement le curseur.
+   ![tablet](https://github.com/user-attachments/assets/5bc85948-a05f-4338-aff7-7914f8603bb6)
+
+2. Nous avons également essayé des alternatives, comme redimensionner la fenêtre de la console SPICE, mais cela n’a pas donné de résultats satisfaisants.
+   ![resize](https://github.com/user-attachments/assets/21d0dad9-10f9-4d32-ba95-c2c47ad6331b)
 
 
-### Références
+## Drivers Virtio
+
+Lors de notre première connexion à **Windows Server**, nous avons rencontré une erreur critique :
+
+![virtierr](https://github.com/user-attachments/assets/731a4a21-4f11-43dc-8d7d-e9816a812cf0)
+
+### Problème
+Aucune interface Ethernet n’était disponible, empêchant toute connectivité réseau.
+
+### Solution
+- Le problème était dû à l’absence des **drivers Virtio** nécessaires pour reconnaître le matériel virtuel.
+- Une fois les **Drivers Virtio** installés via l’ISO fourni, l’interface Ethernet est apparue et le problème a été résolu.
+
+# Sources & Références
+
 1. [Documentation Active Directory de M. Batugowski](#)
 2. [Tutoriel VLAN et sous-réseaux](#)
-3. [Labo 3 - AD](https://moodle.ephec.be/pluginfile.php/801939/mod_resource/content/0/Labo3-Active%20Directory.pdf)
-4. [How to Install Active Directory on Windows Server 2022](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html)
-5. [DNS sous Windows Server 2022 – Comment configurer une zone de recherche inversée ?](https://www.it-connect.fr/dns-sous-windows-server-2022-comment-configurer-une-zone-de-recherche-inversee/)
+3. [Labo 3 - Active Directory (Moodle)](https://moodle.ephec.be/pluginfile.php/801939/mod_resource/content/0/Labo3-Active%20Directory.pdf)
+
+## Active Directory
+4. [Tutoriel - How to Install Active Directory on Windows Server 2022 (EaseUS)](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html)
+5. [Configurer un contrôleur de domaine avec Windows Server 2022 (Vemotech)](https://www.vemotech.fr/tutorials/configurer-un-controlleur-de-domaine-avec-windows-server-2022-668999)
+6. [Tutoriel - How to Install Active Directory on Windows Server 2022 (EaseUS)](https://www.easeus.com/todo-backup-guide/how-to-install-active-directory-on-windows-server-2022.html)
+
+## DHCP
+7. [Configurer un serveur DHCP sous Windows Server 2022 (RDR-IT)](https://rdr-it.com/serveur-dhcp-installer-configurer-windows-serveur-2022/)
+
+## Drivers et réseau
+8. [Problème : Windows could not find a driver for your network (Microsoft Answers)](https://answers.microsoft.com/en-us/windows/forum/all/windows-could-not-find-a-driver-for-your-network/09eea831-7f6a-48f7-8c92-6a607cd85134)
+
+## Proxmox
+9. [Déplacer le disque dur d’une VM vers un autre stockage (Memo Linux)](https://memo-linux.com/proxmox-deplacer-le-disque-dur-dune-vm-vers-un-stockage-differents/)
+
+## Windows Server 2022 Installation
+10. [Installation pas à pas de Windows Server 2022 (ToutWindows)](https://www.toutwindows.com/windows-serveur-2022-installation-pas-a-pas/)
+
+## Gestion des utilisateurs et groupes
+11. [Créer un utilisateur de domaine et gérer les groupes (Tutos Info)](https://tutos-info.fr/wp-content/uploads/2022/07/TUTORIEL-CREER-UN-UTLISATEUR-DU-DOMAINE-ET-GERER-LES-GROUPES.pdf)
+12. [Tutoriel vidéo : Configurer un Active Directory sous Windows Server 2022 (YouTube)](https://youtu.be/mhdcgKw_v5A?si=brm7oPBkXBdVNCua)
+
+## DNS
+13. [Guide - DNS sous Windows Server 2022 : Configurer une zone de recherche inversée (IT Connect)](https://www.it-connect.fr/dns-sous-windows-server-2022-comment-configurer-une-zone-de-recherche-inversee/)
+
+## Partage de fichiers
+14. [Configurer un dossier partagé et gérer les permissions sous Windows Server 2022 (Medium)](https://medium.com/@2004.vimald/setup-share-folder-and-permission-in-windows-server-2022-a5215060dcb7)
 
 
-# Problèmes
-## Affichage SPICE
-![Capture d'écran 2024-11-15 213507](https://github.com/user-attachments/assets/731a4a21-4f11-43dc-8d7d-e9816a812cf0)
 
-![Capture d'écran 2024-11-17 152319](https://github.com/user-attachments/assets/21d0dad9-10f9-4d32-ba95-c2c47ad6331b)
-
-![Capture d'écran 2024-11-17 150452](https://github.com/user-attachments/assets/bc6b2a95-3501-463f-bcd8-423ce0875e72)
-
-![Capture d'écran 2024-11-15 221056](https://github.com/user-attachments/assets/8bbe9266-fe50-4765-b3d8-d9696bd23432)
 
  
