@@ -16,7 +16,7 @@ Nous avons installé une machine Debian à l’aide d’un bootloader, qui a per
 ## Scénarios FSMO  
 
 ### Étape 1. Schema Master  
-- **Contexte :** Le contrôleur de domaine possédant le rôle de **Schema Master** est hors ligne.  
+- **Contexte :** Le Domain Controller possédant le rôle de **Schema Master** est hors ligne.  
 
 - **Procédure :**  
 
@@ -53,7 +53,7 @@ Nous avons installé une machine Debian à l’aide d’un bootloader, qui a per
   - Étapes et résultats observés :  
 
 ### Étape 5. Infrastructure Master  
-- **Contexte :** Le contrôleur de domaine possédant le rôle d'**Infrastructure Master** est éteint.  
+- **Contexte :** Le Domain Controller possédant le rôle d'**Infrastructure Master** est éteint.  
 - **Procédure :**  
 
 - **Observations :**  
@@ -62,7 +62,7 @@ Nous avons installé une machine Debian à l’aide d’un bootloader, qui a per
   - Étapes et résultats observés :  
 
 ### Étape 6. Failover des rôles FSMO  
-- **Contexte :** Choisissez deux **rôles FSMO** et transférez-les sur un autre contrôleur de domaine.  
+- **Contexte :** Choisir deux **rôles FSMO** et les transférer sur un autre Domain Controller.  
 - **Procédure :**  
 
 - **Observations :**  
