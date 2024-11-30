@@ -5,14 +5,13 @@
 
 ## Introduction & Mise en Contexte 
 Ce laboratoire a pour objectif d’examiner les rôles FSMO (Flexible Single Master Operations) dans Active Directory, en mettant en évidence les conséquences de leur indisponibilité ainsi que les étapes requises pour leur transfert entre différents contrôleurs de domaine.  
-Nous avons installé une machine Debian à l’aide d’un bootloader, qui a permis de configurer un serveur Active Directory grâce à l’ISO de Windows.  
+
 
 > **Remarque** : La configuration initiale du contrôleur de domaine et de l’Active Directory est documentée dans le [wiki du TP3](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory).
 
 ## Préparation  
 ### Mise en place du second contrôleur de domaine  
-1. Ajoutez un deuxième contrôleur de domaine à votre infrastructure existante.  
-2. Configurez deux domaines distincts dans la forêt pour permettre les expérimentations demandées.
+Nous avons installé une machine Debian à l’aide d’un bootloader, qui a permis de configurer un serveur Active Directory grâce à l’ISO de Windows.  
 
 ## Étapes des Scénarios FSMO  
 
