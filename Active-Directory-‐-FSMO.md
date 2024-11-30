@@ -62,7 +62,7 @@ Ce laboratoire vise à explorer les **rôles FSMO (Flexible Single Master Operat
   - Étapes et résultats observés :  
 
 ### Étape 6. Failover des rôles FSMO  
-- **Contexte :** Choisissez deux rôles FSMO et transférez-les sur un autre contrôleur de domaine.  
+- **Contexte :** Choisissez deux **rôles FSMO** et transférez-les sur un autre contrôleur de domaine.  
 - **Procédure :**  
 
 - **Observations :**  
