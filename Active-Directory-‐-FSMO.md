@@ -22,7 +22,7 @@ Nous avons installé une machine Debian à l’aide d’un bootloader, qui a per
 
 - **Observations :**   
   - Pourquoi est-il impossible de modifier le schéma dans cette situation ?  
-
+Le Schema Master est responsable de la gestion des modifications du schéma. Lorsqu'il est hors ligne, aucune modification ne peut être effectuée, car il valide l'unicité des noms de domaine dans la forêt.
   - Résultats observés :  
 
 ### Étape 2. Domain Naming Master  
@@ -40,7 +40,7 @@ Nous avons installé une machine Debian à l’aide d’un bootloader, qui a per
 
 - **Observations :**  
   - Pourquoi la création de nouveaux utilisateurs peut-elle échouer ?  
-
+La création de nouveaux utilisateurs échoue lorsque le RID Master est indisponible, car il est responsable de l’attribution des RIDs. Si ce rôle est hors ligne, il est impossible de créer de nouveaux utilisateurs.
   - Étapes et résultats observés :  
 
 ### Étape 4. PDC Emulator  
