@@ -5,7 +5,7 @@
   - [TP 1](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Documentation-de-la-proc%C3%A9dure-d'installation)
 - **2. Documentation TP 2**
   - [TP 2](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation)
-- **. Documentation TP 3**
+- **3. Documentation TP 3**
   - [TP 3](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory)
-- **. Documentation TP 4**
-  - [TP 3](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory)
+- **4. Documentation TP 4**
+  - [TP 4](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Active-Directory-%E2%80%90-FSMO)
