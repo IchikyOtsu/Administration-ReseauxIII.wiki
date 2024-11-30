@@ -13,7 +13,7 @@ Ce laboratoire a pour objectif d’examiner les rôles FSMO (Flexible Single Mas
 ### Mise en place du second contrôleur de domaine  
 Nous avons installé une machine Debian à l’aide d’un bootloader, qui a permis de configurer un serveur Active Directory grâce à l’ISO de Windows.  
 
-## Étapes des Scénarios FSMO  
+## Scénarios FSMO  
 
 ### Étape 1. Schema Master  
 - **Contexte :** Le contrôleur de domaine possédant le rôle de **Schema Master** est hors ligne.  
