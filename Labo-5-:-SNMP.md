@@ -4,5 +4,5 @@
 * Delcorte Maxime  
 
 
-Nous avons installé un Ubuntu 24.04
-Upload de l'image Ubuntu sur notre Proxmox afin d'en faire une Machine Virtuelle Ubuntu Server.
+Nous avons installé un Ubuntu 24.04  
+Upload de l'image Ubuntu sur notre Proxmox afin d'en faire une Machine Virtuelle Ubuntu Server.  
