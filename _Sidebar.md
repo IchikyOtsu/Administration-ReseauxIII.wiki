@@ -8,4 +8,4 @@
 - **3. Documentation TP 3**
   - [TP 3](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory)
 - **4. Documentation TP 4**
-  - [TP 4](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Active-Directory-%E2%80%90-FSMO)
+  - [TP 4](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-4-:-Active-Directory-%E2%80%90-FSMO)
