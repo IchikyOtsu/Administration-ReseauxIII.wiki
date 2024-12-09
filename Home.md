@@ -7,5 +7,7 @@ Bienvenue sur le Wiki des TPs d'Administration des Réseaux III à l'EPHEC. Ce w
 2. [Accéder à la documentation complète du TP 2](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-2-:-Clustering-et-SAN-Documentation)
 3. [Accéder à la documentation complète du TP 3](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-3-:-Active-Directory)
 4. [Accéder à la documentation complète du TP 4](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Active-Directory-%E2%80%90-FSMO)
+5. [Accéder à la documentation complète du TP 5](https://github.com/IchikyOtsu/Administration-ReseauxIII/wiki/Labo-5-:-SNMP)
+
 
 
