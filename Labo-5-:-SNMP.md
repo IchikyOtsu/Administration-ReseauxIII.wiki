@@ -104,9 +104,61 @@ Après ça sauvegardez et définissez la timezone du système : `timedatectl set
 
 ## Configurer MariaDB
 ```
+nano /etc/mysql/mariadb.conf.d/50-server.cnf
 ```
 
+Dans la section [mysqld] ajouter :
 ```
+innodb_file_per_table=1
+lower_case_table_names=0
+```
+
+Ensuite redémarrez MariaDB
+```
+systemctl enable mariadb
+systemctl restart mariadb
+```
+
+Démarrez le client MariaDB
+```
+mysql -u root
+```
+
+Dans la console de MariaDB tapez ces commandes : 
+```
+CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
+exit
+```
+
+Changez évidemment `password `par quelque chose plus sécurisé.
+
+## Configure PHP-FPM
+```
+cp /etc/php/8.3/fpm/pool.d/www.conf /etc/php/8.3/fpm/pool.d/librenms.conf
+nano /etc/php/8.3/fpm/pool.d/librenms.conf
+```
+Remplacez `[www]` par `[librenms]` :
+```
+[librenms]
+```
+
+Changer l'`utilisateur` et le `groupe` en `librenms`:
+```
+user = librenms
+group = librenms
+```
+Changez `listen` pour un chemin unique qui doit correspondre à la configuration de votre serveur web (`fastcgi_pass` pour NGINX et `SetHandler` pour Apache) :
+```
+listen = /run/php-fpm-librenms.sock
+```
+
+## Configurer le serveur Web
+``````
+
+``````
+
 
 
 # Ressources : 
