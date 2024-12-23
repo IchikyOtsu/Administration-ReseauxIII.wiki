@@ -361,6 +361,6 @@ Les options de capture permettent de diagnostiquer d'éventuels problèmes :
 # Ressources
 
 - **PDF du labo 5**  
-- **[[Documentation LibreNMS installation](https://docs.librenms.org/Installation/Install-LibreNMS/#cron-job)](https://docs.librenms.org/Installation/Install-LibreNMS/#cron-job)** : utilisée pour la partie installation.  
+- **[Documentation LibreNMS installation](https://docs.librenms.org/Installation/Install-LibreNMS/#cron-job)** : utilisée pour la partie installation.  
 - **Utilisation de l'IA générative** : pour la correction orthographique et la mise en forme en Markdown.  
-- **Vidéo YouTube** : [[Tutoriel installation LibreNMS](https://youtu.be/6re__YCrkKY?si=CckBkv5wzqcWKAnF)](https://youtu.be/6re__YCrkKY?si=CckBkv5wzqcWKAnF)  
+- **Vidéo YouTube** : [Tutoriel installation LibreNMS](https://youtu.be/6re__YCrkKY?si=CckBkv5wzqcWKAnF)  
