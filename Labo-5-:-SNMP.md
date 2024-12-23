@@ -37,7 +37,7 @@ Ces étapes sont similaires à celles d'une installation Debian, à l'exception 
 
 
 # Installation de LibreNMS
-Cette partie est en grande partie tirée de la [[documentation officielle](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server)](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server). Sachez qu'il existe plusieurs façons d'installer et de déployer LibreNMS. Ici, nous vous montrons comment l'installer sur une VM Ubuntu Server directement.
+Cette partie est en grande partie tirée de la [documentation officielle](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server)(https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server). Sachez qu'il existe plusieurs façons d'installer et de déployer LibreNMS. Ici, nous vous montrons comment l'installer sur une VM Ubuntu Server directement.
 
 ## Installer les paquets requis
 ### Mise à jour du système
