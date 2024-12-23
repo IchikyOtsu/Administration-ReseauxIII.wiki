@@ -337,8 +337,6 @@ Si toutes les informations ne s'affichent pas immédiatement, vous pouvez explor
 ![image](https://github.com/user-attachments/assets/69c2c7c0-d580-4af0-bfcc-05837f1d11a8)  
 ![image](https://github.com/user-attachments/assets/ca4301cd-4c8f-47f8-adb3-542f5882539f)
 
----
-
 ## Fonctions de capture dans LibreNMS
 Les options de capture permettent de diagnostiquer d'éventuels problèmes :  
 
