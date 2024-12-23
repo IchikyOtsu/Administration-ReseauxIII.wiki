@@ -272,6 +272,8 @@ php artisan migrate --force
 ### Erreur "Daily"
 Pour résoudre l'erreur **Daily**, exécutez la commande suivante sur votre serveur Ubuntu :  
 
+![Capture d'écran 2024-12-16 161609](https://github.com/user-attachments/assets/338ce5a1-343f-41b6-a8b5-0c8bbb773b3a)
+
 ```bash
 /opt/librenms/daily.sh
 ```
