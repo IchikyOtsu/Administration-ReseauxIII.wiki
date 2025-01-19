@@ -13,6 +13,26 @@ Ce laboratoire a pour objectif d’examiner les rôles FSMO (Flexible Single Mas
 ### Mise en place du second contrôleur de domaine  
 Nous avons installé une machine Debian à l’aide d’un bootloader, qui a permis de configurer un serveur Active Directory grâce à l’ISO de Windows.  
 
+
+## Changer les rôles en ligne de commande
+Ouvrez powershell dans server manager et tapez les commandes
+``` bash
+ntdsutil
+roles
+connect to server DC-SRV0X #choisissez le numéro de celui qui doit RECEVOIR les rôles
+quit
+```
+
+Choisissez le rôle à transférer : 
+```bash 
+transfer schema master
+transfer naming master
+transfer rid master
+transfer pdc
+transfer infrastructure master
+```
+
+
 ## Commandes utiles 
 
 Vérifier les rôles FSMO actuels :
